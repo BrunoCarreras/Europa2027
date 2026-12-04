@@ -1,0 +1,608 @@
+[
+  {
+    "city_id": "madrid",
+    "name": "Santiago Bernabéu",
+    "article": "Santiago Bernabéu Stadium",
+    "search": "Santiago Bernabéu Stadium Madrid"
+  },
+  {
+    "city_id": "madrid",
+    "name": "Museo del Prado",
+    "article": "Museo del Prado",
+    "search": "Museo del Prado Madrid"
+  },
+  {
+    "city_id": "madrid",
+    "name": "Palacio Real",
+    "article": "Royal Palace of Madrid",
+    "search": "Royal Palace of Madrid Madrid"
+  },
+  {
+    "city_id": "madrid",
+    "name": "Parque del Retiro",
+    "article": "Buen Retiro Park",
+    "search": "Buen Retiro Park Madrid"
+  },
+  {
+    "city_id": "madrid",
+    "name": "Puerta del Sol",
+    "article": "Puerta del Sol",
+    "search": "Puerta del Sol Madrid"
+  },
+  {
+    "city_id": "madrid",
+    "name": "Plaza Mayor",
+    "article": "Plaza Mayor, Madrid",
+    "search": "Plaza Mayor, Madrid Madrid"
+  },
+  {
+    "city_id": "madrid",
+    "name": "Gran Vía",
+    "article": "Gran Vía, Madrid",
+    "search": "Gran Vía, Madrid Madrid"
+  },
+  {
+    "city_id": "madrid",
+    "name": "Templo de Debod",
+    "article": "Temple of Debod",
+    "search": "Temple of Debod Madrid"
+  },
+  {
+    "city_id": "madrid",
+    "name": "Museo Reina Sofía",
+    "article": "Museo Nacional Centro de Arte Reina Sofía",
+    "search": "Museo Nacional Centro de Arte Reina Sofía Madrid"
+  },
+  {
+    "city_id": "madrid",
+    "name": "Museo Thyssen-Bornemisza",
+    "article": "Thyssen-Bornemisza Museum",
+    "search": "Thyssen-Bornemisza Museum Madrid"
+  },
+  {
+    "city_id": "madrid",
+    "name": "Puerta de Alcalá",
+    "article": "Puerta de Alcalá",
+    "search": "Puerta de Alcalá Madrid"
+  },
+  {
+    "city_id": "madrid",
+    "name": "Plaza de Cibeles",
+    "article": "Plaza de Cibeles",
+    "search": "Plaza de Cibeles Madrid"
+  },
+  {
+    "city_id": "madrid",
+    "name": "Catedral de la Almudena",
+    "article": "Almudena Cathedral",
+    "search": "Almudena Cathedral Madrid"
+  },
+  {
+    "city_id": "madrid",
+    "name": "Barrio de las Letras",
+    "article": "Barrio de las Letras",
+    "search": "Barrio de las Letras Madrid",
+    "file": "Barrio de las Letras (Madrid) 01.jpg"
+  },
+  {
+    "city_id": "madrid",
+    "name": "La Latina",
+    "article": "La Latina (Madrid)",
+    "search": "La Latina (Madrid) Madrid",
+    "file": "StreetScene LaLatina district Madrid uncropped.jpg"
+  },
+  {
+    "city_id": "madrid",
+    "name": "Mercado de San Miguel",
+    "article": "Market of San Miguel",
+    "search": "Market of San Miguel Madrid"
+  },
+  {
+    "city_id": "madrid",
+    "name": "El Rastro",
+    "article": "El Rastro",
+    "search": "El Rastro Madrid"
+  },
+  {
+    "city_id": "madrid",
+    "name": "Jardines de Sabatini",
+    "article": "Sabatini Gardens",
+    "search": "Sabatini Gardens Madrid"
+  },
+  {
+    "city_id": "madrid",
+    "name": "Madrid Río",
+    "article": "Madrid Río",
+    "search": "Madrid Río Madrid"
+  },
+  {
+    "city_id": "madrid",
+    "name": "Real Jardín Botánico",
+    "article": "Real Jardín Botánico de Madrid",
+    "search": "Real Jardín Botánico de Madrid Madrid"
+  },
+  {
+    "city_id": "barcelona",
+    "name": "Sagrada Familia",
+    "article": "Sagrada Família",
+    "search": "Sagrada Família Barcelona"
+  },
+  {
+    "city_id": "barcelona",
+    "name": "Camp Nou",
+    "article": "Camp Nou",
+    "search": "Camp Nou Barcelona"
+  },
+  {
+    "city_id": "barcelona",
+    "name": "Parque Güell",
+    "article": "Park Güell",
+    "search": "Park Güell Barcelona"
+  },
+  {
+    "city_id": "barcelona",
+    "name": "Casa Batlló",
+    "article": "Casa Batlló",
+    "search": "Casa Batlló Barcelona"
+  },
+  {
+    "city_id": "barcelona",
+    "name": "La Pedrera — Casa Milà",
+    "article": "Casa Milà",
+    "search": "Casa Milà Barcelona"
+  },
+  {
+    "city_id": "barcelona",
+    "name": "Barrio Gótico",
+    "article": "Gothic Quarter, Barcelona",
+    "search": "Gothic Quarter, Barcelona Barcelona"
+  },
+  {
+    "city_id": "barcelona",
+    "name": "La Rambla",
+    "article": "La Rambla, Barcelona",
+    "search": "La Rambla, Barcelona Barcelona",
+    "file": "La Rambla (Barcelona, Spain) on a sunny day.jpg"
+  },
+  {
+    "city_id": "barcelona",
+    "name": "Mercado de la Boquería",
+    "article": "La Boqueria",
+    "search": "La Boqueria Barcelona"
+  },
+  {
+    "city_id": "barcelona",
+    "name": "Catedral de Barcelona",
+    "article": "Barcelona Cathedral",
+    "search": "Barcelona Cathedral Barcelona"
+  },
+  {
+    "city_id": "barcelona",
+    "name": "Santa Maria del Mar",
+    "article": "Santa Maria del Mar, Barcelona",
+    "search": "Santa Maria del Mar, Barcelona Barcelona"
+  },
+  {
+    "city_id": "barcelona",
+    "name": "Museo Picasso",
+    "article": "Museu Picasso",
+    "search": "Museu Picasso Barcelona",
+    "file": "Museu Picasso Barcelona.JPG"
+  },
+  {
+    "city_id": "barcelona",
+    "name": "Museu Nacional d'Art de Catalunya",
+    "article": "Museu Nacional d'Art de Catalunya",
+    "search": "Museu Nacional d'Art de Catalunya Barcelona"
+  },
+  {
+    "city_id": "barcelona",
+    "name": "Fundació Joan Miró",
+    "article": "Fundació Joan Miró",
+    "search": "Fundació Joan Miró Barcelona"
+  },
+  {
+    "city_id": "barcelona",
+    "name": "Montjuïc",
+    "article": "Montjuïc",
+    "search": "Montjuïc Barcelona"
+  },
+  {
+    "city_id": "barcelona",
+    "name": "Parc de la Ciutadella",
+    "article": "Parc de la Ciutadella",
+    "search": "Parc de la Ciutadella Barcelona"
+  },
+  {
+    "city_id": "barcelona",
+    "name": "La Barceloneta",
+    "article": "La Barceloneta, Barcelona",
+    "search": "La Barceloneta, Barcelona Barcelona"
+  },
+  {
+    "city_id": "barcelona",
+    "name": "Palau de la Música Catalana",
+    "article": "Palau de la Música Catalana",
+    "search": "Palau de la Música Catalana Barcelona"
+  },
+  {
+    "city_id": "barcelona",
+    "name": "Recinte Modernista de Sant Pau",
+    "article": "Hospital de Sant Pau",
+    "search": "Hospital de Sant Pau Barcelona"
+  },
+  {
+    "city_id": "barcelona",
+    "name": "Passeig de Gràcia",
+    "article": "Passeig de Gràcia",
+    "search": "Passeig de Gràcia Barcelona"
+  },
+  {
+    "city_id": "barcelona",
+    "name": "Tibidabo",
+    "article": "Tibidabo Amusement Park",
+    "search": "Tibidabo Amusement Park Barcelona"
+  },
+  {
+    "city_id": "paris",
+    "name": "Torre Eiffel",
+    "article": "Eiffel Tower",
+    "search": "Eiffel Tower Paris"
+  },
+  {
+    "city_id": "paris",
+    "name": "Museo del Louvre",
+    "article": "Louvre",
+    "search": "Louvre Paris"
+  },
+  {
+    "city_id": "paris",
+    "name": "Arco del Triunfo",
+    "article": "Arc de Triomphe",
+    "search": "Arc de Triomphe Paris"
+  },
+  {
+    "city_id": "paris",
+    "name": "Notre-Dame",
+    "article": "Notre-Dame de Paris",
+    "search": "Notre-Dame de Paris Paris"
+  },
+  {
+    "city_id": "paris",
+    "name": "Montmartre",
+    "article": "Montmartre",
+    "search": "Montmartre Paris",
+    "file": "Street Scene in Montmartre, Paris May 2013.jpg"
+  },
+  {
+    "city_id": "paris",
+    "name": "Basílica del Sacré-Cœur",
+    "article": "Sacré-Cœur, Paris",
+    "search": "Sacré-Cœur, Paris Paris"
+  },
+  {
+    "city_id": "paris",
+    "name": "Museo de Orsay",
+    "article": "Musée d'Orsay",
+    "search": "Musée d'Orsay Paris"
+  },
+  {
+    "city_id": "paris",
+    "name": "Palacio de Versalles",
+    "article": "Palace of Versailles",
+    "search": "Palace of Versailles Paris"
+  },
+  {
+    "city_id": "paris",
+    "name": "Sainte-Chapelle",
+    "article": "Sainte-Chapelle",
+    "search": "Sainte-Chapelle Paris"
+  },
+  {
+    "city_id": "paris",
+    "name": "Jardines de Luxemburgo",
+    "article": "Jardin du Luxembourg",
+    "search": "Jardin du Luxembourg Paris"
+  },
+  {
+    "city_id": "paris",
+    "name": "Jardín de las Tullerías",
+    "article": "Tuileries Garden",
+    "search": "Tuileries Garden Paris"
+  },
+  {
+    "city_id": "paris",
+    "name": "Campos Elíseos",
+    "article": "Champs-Élysées",
+    "search": "Champs-Élysées Paris"
+  },
+  {
+    "city_id": "paris",
+    "name": "Le Marais",
+    "article": "Le Marais",
+    "search": "Le Marais Paris"
+  },
+  {
+    "city_id": "paris",
+    "name": "Barrio Latino",
+    "article": "Latin Quarter, Paris",
+    "search": "Latin Quarter, Paris Paris"
+  },
+  {
+    "city_id": "paris",
+    "name": "Panteón de París",
+    "article": "Panthéon",
+    "search": "Panthéon Paris"
+  },
+  {
+    "city_id": "paris",
+    "name": "Ópera Garnier",
+    "article": "Palais Garnier",
+    "search": "Palais Garnier Paris"
+  },
+  {
+    "city_id": "paris",
+    "name": "Museo de la Orangerie",
+    "article": "Musée de l'Orangerie",
+    "search": "Musée de l'Orangerie Paris"
+  },
+  {
+    "city_id": "paris",
+    "name": "Place des Vosges",
+    "article": "Place des Vosges",
+    "search": "Place des Vosges Paris"
+  },
+  {
+    "city_id": "paris",
+    "name": "Pont Neuf",
+    "article": "Pont Neuf",
+    "search": "Pont Neuf Paris"
+  },
+  {
+    "city_id": "paris",
+    "name": "Paseo junto al Sena",
+    "article": "Parc Rives de Seine",
+    "search": "Parc Rives de Seine Paris"
+  },
+  {
+    "city_id": "roma",
+    "name": "Coliseo",
+    "article": "Colosseum",
+    "search": "Colosseum Rome"
+  },
+  {
+    "city_id": "roma",
+    "name": "Foro Romano y Palatino",
+    "article": "Roman Forum",
+    "search": "Roman Forum Rome"
+  },
+  {
+    "city_id": "roma",
+    "name": "Fontana di Trevi",
+    "article": "Trevi Fountain",
+    "search": "Trevi Fountain Rome"
+  },
+  {
+    "city_id": "roma",
+    "name": "Panteón",
+    "article": "Pantheon, Rome",
+    "search": "Pantheon, Rome Rome"
+  },
+  {
+    "city_id": "roma",
+    "name": "Museos Vaticanos y Capilla Sixtina",
+    "article": "Vatican Museums",
+    "search": "Vatican Museums Rome"
+  },
+  {
+    "city_id": "roma",
+    "name": "Basílica de San Pedro",
+    "article": "St. Peter's Basilica",
+    "search": "St. Peter's Basilica Rome"
+  },
+  {
+    "city_id": "roma",
+    "name": "Castel Sant'Angelo",
+    "article": "Castel Sant'Angelo",
+    "search": "Castel Sant'Angelo Rome"
+  },
+  {
+    "city_id": "roma",
+    "name": "Piazza Navona",
+    "article": "Piazza Navona",
+    "search": "Piazza Navona Rome"
+  },
+  {
+    "city_id": "roma",
+    "name": "Piazza di Spagna",
+    "article": "Piazza di Spagna",
+    "search": "Piazza di Spagna Rome"
+  },
+  {
+    "city_id": "roma",
+    "name": "Villa Borghese",
+    "article": "Villa Borghese gardens",
+    "search": "Villa Borghese gardens Rome"
+  },
+  {
+    "city_id": "roma",
+    "name": "Galería Borghese",
+    "article": "Galleria Borghese",
+    "search": "Galleria Borghese Rome"
+  },
+  {
+    "city_id": "roma",
+    "name": "Museos Capitolinos",
+    "article": "Capitoline Museums",
+    "search": "Capitoline Museums Rome"
+  },
+  {
+    "city_id": "roma",
+    "name": "Piazza del Campidoglio",
+    "article": "Piazza del Campidoglio",
+    "search": "Piazza del Campidoglio Rome"
+  },
+  {
+    "city_id": "roma",
+    "name": "Trastevere",
+    "article": "Trastevere",
+    "search": "Trastevere Rome"
+  },
+  {
+    "city_id": "roma",
+    "name": "Campo de' Fiori",
+    "article": "Campo de' Fiori",
+    "search": "Campo de' Fiori Rome"
+  },
+  {
+    "city_id": "roma",
+    "name": "Piazza del Popolo",
+    "article": "Piazza del Popolo",
+    "search": "Piazza del Popolo Rome"
+  },
+  {
+    "city_id": "roma",
+    "name": "Circo Máximo",
+    "article": "Circus Maximus",
+    "search": "Circus Maximus Rome"
+  },
+  {
+    "city_id": "roma",
+    "name": "Gianicolo",
+    "article": "Janiculum",
+    "search": "Janiculum Rome",
+    "file": "Panorama di Roma.jpg"
+  },
+  {
+    "city_id": "roma",
+    "name": "Puente Sant'Angelo",
+    "article": "Ponte Sant'Angelo",
+    "search": "Ponte Sant'Angelo Rome"
+  },
+  {
+    "city_id": "roma",
+    "name": "Santa Maria Maggiore",
+    "article": "Santa Maria Maggiore",
+    "search": "Santa Maria Maggiore Rome"
+  },
+  {
+    "city_id": "florencia",
+    "name": "Galería de la Academia — David de Miguel Ángel",
+    "article": "Galleria dell'Accademia",
+    "search": "Galleria dell'Accademia Florence"
+  },
+  {
+    "city_id": "florencia",
+    "name": "Catedral de Santa María del Fiore",
+    "article": "Florence Cathedral",
+    "search": "Florence Cathedral Florence"
+  },
+  {
+    "city_id": "florencia",
+    "name": "Galería Uffizi",
+    "article": "Uffizi",
+    "search": "Uffizi Florence"
+  },
+  {
+    "city_id": "florencia",
+    "name": "Ponte Vecchio",
+    "article": "Ponte Vecchio",
+    "search": "Ponte Vecchio Florence"
+  },
+  {
+    "city_id": "florencia",
+    "name": "Piazzale Michelangelo",
+    "article": "Piazzale Michelangelo",
+    "search": "Piazzale Michelangelo Florence"
+  },
+  {
+    "city_id": "florencia",
+    "name": "Palazzo Vecchio",
+    "article": "Palazzo Vecchio",
+    "search": "Palazzo Vecchio Florence"
+  },
+  {
+    "city_id": "florencia",
+    "name": "Piazza della Signoria",
+    "article": "Piazza della Signoria",
+    "search": "Piazza della Signoria Florence"
+  },
+  {
+    "city_id": "florencia",
+    "name": "Palazzo Pitti",
+    "article": "Palazzo Pitti",
+    "search": "Palazzo Pitti Florence"
+  },
+  {
+    "city_id": "florencia",
+    "name": "Jardines de Boboli",
+    "article": "Boboli Gardens",
+    "search": "Boboli Gardens Florence"
+  },
+  {
+    "city_id": "florencia",
+    "name": "Basílica de Santa Croce",
+    "article": "Santa Croce, Florence",
+    "search": "Santa Croce, Florence Florence"
+  },
+  {
+    "city_id": "florencia",
+    "name": "Santa Maria Novella",
+    "article": "Santa Maria Novella",
+    "search": "Santa Maria Novella Florence"
+  },
+  {
+    "city_id": "florencia",
+    "name": "Baptisterio de San Giovanni",
+    "article": "Florence Baptistery",
+    "search": "Florence Baptistery Florence"
+  },
+  {
+    "city_id": "florencia",
+    "name": "Campanile de Giotto",
+    "article": "Giotto's Campanile",
+    "search": "Giotto's Campanile Florence"
+  },
+  {
+    "city_id": "florencia",
+    "name": "Cúpula de Brunelleschi",
+    "article": "Brunelleschi's dome",
+    "search": "Brunelleschi's dome Florence"
+  },
+  {
+    "city_id": "florencia",
+    "name": "Museo dell'Opera del Duomo",
+    "article": "Museo dell'Opera del Duomo (Florence)",
+    "search": "Museo dell'Opera del Duomo (Florence) Florence"
+  },
+  {
+    "city_id": "florencia",
+    "name": "Basílica de San Lorenzo",
+    "article": "San Lorenzo, Florence",
+    "search": "San Lorenzo, Florence Florence"
+  },
+  {
+    "city_id": "florencia",
+    "name": "Capillas de los Médici",
+    "article": "Medici Chapel",
+    "search": "Medici Chapel Florence"
+  },
+  {
+    "city_id": "florencia",
+    "name": "Museo del Bargello",
+    "article": "Bargello",
+    "search": "Bargello Florence"
+  },
+  {
+    "city_id": "florencia",
+    "name": "Piazza Santo Spirito",
+    "article": "Santo Spirito, Florence",
+    "search": "Santo Spirito, Florence Florence"
+  },
+  {
+    "city_id": "florencia",
+    "name": "Ponte Santa Trinita",
+    "article": "Ponte Santa Trinita",
+    "search": "Ponte Santa Trinita Florence"
+  }
+]

@@ -1,0 +1,10 @@
+export type City={id:string;name:string;country:string;timezone:string;description:string;accent:string;icon:string;start_date?:string|null;end_date?:string|null};
+export type Place={id:string;trip_id:string;city_id:string;name:string;category:string;description:string;price_eur:number|null;duration_minutes:number|null;official_url:string|null;source_url:string|null;verified_at:string|null;latitude:number|null;longitude:number|null;maps_url:string|null;address:string|null;notes:string|null;origin:string;created_by:string|null;deleted_at?:string|null;photo_url:string|null;photo_credit?:string|null;photo_license_url?:string|null;photo_source_url?:string|null};
+export type Activity={id:string;trip_id:string;place_id:string|null;title:string;city_id:string;created_by:string;status:string;starts_at:string|null;duration_minutes:number;cost_eur:number|null;deleted_at?:string|null};
+export type Member={user_id:string;name:string;color:string;avatar_url:string|null;role:string};
+export type Participation={activity_id:string;user_id:string;status:string};
+export type Trip={id:string;name:string;start_date:string;end_date:string;usd_per_eur:number};
+export type Comment={id:string;activity_id:string;user_id:string;body:string;created_at:string;deleted_at?:string|null};
+export type Movement={id:string;actor_id:string;action:string;entity_name:string;created_at:string};
+export type Logistics={created_by?:string|null;deleted_at?:string|null;departure_name?:string|null;arrival_name?:string|null;id:string;trip_id:string;kind:string;title:string;city_id:string;starts_at:string;start_timezone:string|null;ends_at:string|null;end_timezone:string|null;company:string|null;address:string|null;notes:string|null;traveler_ids:string[];latitude:number|null;longitude:number|null;reservation:string|null};
+export type Expense={id:string;trip_id:string;user_id:string;activity_id:string|null;amount_eur:number;description:string};

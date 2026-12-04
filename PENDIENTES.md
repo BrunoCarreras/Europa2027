@@ -1,0 +1,72 @@
+# Pendientes — acceso actualizado
+
+## Configuración paso por paso
+
+- [x] Proyecto Supabase y variables públicas locales.
+- [x] Frontend sin email, contraseñas ni OTP.
+- [x] Migración 005: invitación, perfil estable, recuperación y límites de intentos.
+- [x] Instalador único de 001-005 para base nueva, con GRANT explícitos.
+- [x] Activar Anonymous sign-ins.
+- [ ] Confirmar que las altas Auth no estén bloqueadas globalmente; desactivar proveedores Email/Phone que no se usan.
+- [x] Ejecutar instalador inicial 001-005 (confirmado por el usuario).
+- [ ] Aplicar solamente 006_own_content_removal.sql para habilitar eliminar contenido propio.
+- [ ] Ejecutar pruebas SQL en desarrollo y corregir fallos antes de usar datos reales.
+- [x] Crear token de organizador e ingresar personalmente.
+- [x] Sesión y perfil conservados al cerrar y abrir (confirmado por el usuario).
+- [ ] Guardar código personal y generar enlace para amigos desde la app.
+- [ ] Probar recuperación real, privacidad y conservación de planes y gastos.
+- [ ] Probar dos altas simultáneas para la última plaza.
+
+## Datos del viaje
+
+- [ ] Fechas de ciudades y cambio EUR/USD manual.
+- [ ] Completar los seis nombres y colores desde la app.
+- [ ] Verificación individual de precios, horarios, direcciones, coordenadas y webs de los 100 lugares.
+- [ ] Fotos con atribución y coordenadas verificadas.
+- [ ] Cargar transportes y alojamientos comprados.
+
+## Publicación
+
+- [ ] Crear commits desde un entorno con escritura en .git; esta sesión la tiene de solo lectura.
+- [ ] Secrets de Actions, Pages y publicación HTTPS.
+- [ ] Dos teléfonos, PWA instalada, sesión persistente y recuperación.
+- [ ] Revisar actualización de PWA y comportamiento sin conexión.
+
+## Mejoras posteriores
+
+Separar las demás pantallas de App.tsx; revocar dispositivos específicos; paginación; borrado recuperable; exportación de agenda; push; conciliación de deudas.
+
+## Eliminación propia
+
+- [x] Papeleras condicionales, confirmación y Deshacer para lugares manuales, propuestas y comentarios propios.
+- [x] RPC con verificación de autor estable, GRANT explícito y sin privilegio extra para owner.
+- [x] Pagos y comentarios vinculados conservados; la propuesta retirada deja de contar en agenda y estimados.
+- [ ] Probar 006 con la base real y dos viajeros, incluyendo intento de borrar contenido ajeno.
+
+## Actualizacion: fotos de los 100 lugares (4/12/2026)
+
+Las cinco ciudades tienen fotografias locales del catalogo, con autor, licencia y enlace al original. Los creditos completos estan en FOTOS_LUGARES.md y en la aplicacion. Las imagenes se cargan al necesitarlas y no se incluyen en la precarga masiva de la PWA. Las fotos personalizadas existentes se conservan; los lugares manuales no reciben imagenes por coincidencia de nombre.
+
+La descarga se realiza con npm.cmd run photos:fetch, sin claves ni escrituras remotas. Seis selecciones se fijaron manualmente tras revisar las imagenes; sus reemplazos fueron descargados y comprobados.
+
+Para la base existente con 001-006 aplicadas, ejecutar unicamente supabase/migrations/007_catalog_photos.sql despues de completar las correcciones. Agrega photo_source_url y su GRANT UPDATE explicito, y completa fotos vacias del catalogo. No modifica RLS ni reemplaza fotos personalizadas. El instalador completo 001-007 queda reservado a bases nuevas. El usuario confirmo la ejecucion correcta de 007 en Supabase y las fotos visibles en la aplicacion.
+
+El usuario confirmo la instalacion inicial, el acceso anonimo del organizador, la persistencia de su sesion y el borrado propio con 006. El servidor actual usa http://localhost:5173/. Siguen pendientes las pruebas SQL y las comprobaciones con dos viajeros. Validacion local: 18 pruebas aprobadas y compilacion correcta (aviso de tamano de paquete).
+
+## Agregar lugares con busqueda (4/12/2026)
+
+Alta nueva: nombre, ciudad y categoria, sin pedir foto, licencias, URL ni coordenadas. Primero muestra coincidencias del viaje para evitar duplicados. Buscar datos y foto consulta Wikipedia en espanol (API publica CORS) y limita sugerencias con coordenadas a 65 km de la ciudad seleccionada. El resultado se elige antes de guardar; categoria sugerida editable. Descripcion y fuente se atribuyen a colaboradores de Wikipedia bajo CC BY-SA 4.0 (extracto recortado). La foto opcional se acepta solo con metadatos de licencia libre y autor desde Commons. Los creditos se guardan automaticamente.
+
+Al confirmar, el lugar completo se inserta en public.places con origin manual y RLS existente, visible para todos los integrantes y eliminable por su autor. Si no aparece o falla Internet, se permite guardar solo los tres datos basicos. Datos avanzados de lugares existentes siguen disponibles en Editar informacion. No se agregan tablas, servicios pagos, claves ni migraciones: bastan 001-007 ya instaladas y sus GRANT INSERT. No es una lista turistica exhaustiva ni una garantia de relevancia/foto de cada resultado. Busqueda y fotos nuevas requieren Internet; los resultados se consultan desde el navegador, sin enviar datos privados del viaje. Se conserva solo el lugar que se elige y guarda; no se descarga una base masiva.
+
+Pruebas locales de filtro geografico, descarte de biografias sin coordenadas, categorias, fuente y licencias con respuestas simuladas. Consulta real desde el navegador del usuario pendiente: el entorno de comandos no tiene acceso de red a Wikimedia.
+
+## Transporte simplificado (4/12/2026)
+
+Formulario principal: tipo, origen, destino, fecha/hora de salida y llegada opcional. Estaciones y aeropuertos sugeridos desde lista local por tipo, ciudad, codigo y alias (atu sugiere Atocha); admite texto libre. No consulta horarios ni valida billetes. Seleccionar una sugerencia ajusta la zona horaria; el usuario ingresa los horarios locales del pasaje. Se genera el titulo del recorrido. Nuevas reservas incluyen por defecto a los integrantes actuales; se puede cambiar en Mas opciones junto con notas, codigo de reserva, titulo y zonas horarias. Alojamiento mantiene formulario simple con nombre, ciudad, direccion opcional y fechas. Se conservan empresa, direccion y coordenadas previas al editar transportes.
+
+Ejecutar solo supabase/migrations/008_simple_transport.sql en la base existente (001-007 aplicadas): agrega departure_name y arrival_name con GRANT UPDATE explicito, sin cambiar RLS ni reservas existentes. INSERT y SELECT de tabla ya existen por 004. Instalador completo 001-008 solo para bases nuevas. 008 pendiente de aplicar por el usuario. Verificacion local de sugerencias, preservacion de campos, recorridos, horas europeas y vuelos nocturnos Argentina-Europa.
+
+## Eliminar transportes y alojamientos
+
+Aplicar solo 009_logistics_removal.sql sobre 001-008. Guarda autor estable desde trigger; RPC de borrado recuperable comprueba autoria, sin privilegio extra para owner. Papeleras en detalles de reserva, confirmacion y Deshacer; registros retirados no aparecen en mapa, itinerario ni conflictos. RLS permanece activa y columnas de autor/borrado sin UPDATE directo. En reservas anteriores solo se asigna autor cuando existe un unico miembro actual y ningun historial con otro actor; en viajes compartidos la autoria historica queda sin asignar y requiere revision administrativa, no se adivina por nombre. SQL de pruebas preparado en supabase/tests/logistics_removal.sql, pendiente de ejecutar en base de desarrollo. 008 confirmado aplicado por el usuario; 009 pendiente.

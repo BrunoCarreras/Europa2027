@@ -1,0 +1,702 @@
+[
+  {
+    "city_id": "madrid",
+    "name": "Santiago Bernabéu",
+    "category": "Deportes",
+    "description": "Estadio del Real Madrid; una propuesta para quienes disfrutan del fútbol.",
+    "source_url": "https://www.esmadrid.com/madrid-72-horas"
+  },
+  {
+    "city_id": "madrid",
+    "name": "Museo del Prado",
+    "category": "Museos",
+    "description": "Pintura europea y grandes maestros, en el Paseo del Arte.",
+    "source_url": "https://www.esmadrid.com/madrid-72-horas"
+  },
+  {
+    "city_id": "madrid",
+    "name": "Palacio Real",
+    "category": "Monumentos",
+    "description": "Residencia histórica de la monarquía, junto a la plaza de Oriente.",
+    "source_url": "https://www.esmadrid.com/madrid-72-horas"
+  },
+  {
+    "city_id": "madrid",
+    "name": "Parque del Retiro",
+    "category": "Parques",
+    "description": "Jardines y paseos para una pausa en medio de la ciudad.",
+    "source_url": "https://www.esmadrid.com/madrid-72-horas"
+  },
+  {
+    "city_id": "madrid",
+    "name": "Puerta del Sol",
+    "category": "Monumentos",
+    "description": "Plaza céntrica para encontrarse y empezar a recorrer Madrid.",
+    "source_url": "https://www.esmadrid.com/madrid-72-horas"
+  },
+  {
+    "city_id": "madrid",
+    "name": "Plaza Mayor",
+    "category": "Monumentos",
+    "description": "Una plaza porticada en el corazón del Madrid histórico.",
+    "source_url": "https://www.esmadrid.com/madrid-72-horas"
+  },
+  {
+    "city_id": "madrid",
+    "name": "Gran Vía",
+    "category": "Compras",
+    "description": "Avenida de teatros, arquitectura y comercios para recorrer caminando.",
+    "source_url": "https://www.esmadrid.com/madrid-72-horas"
+  },
+  {
+    "city_id": "madrid",
+    "name": "Templo de Debod",
+    "category": "Monumentos",
+    "description": "Un templo egipcio en Madrid, con vistas hacia el oeste.",
+    "source_url": "https://www.esmadrid.com/madrid-72-horas"
+  },
+  {
+    "city_id": "madrid",
+    "name": "Museo Reina Sofía",
+    "category": "Museos",
+    "description": "Arte moderno y contemporáneo; entre sus obras está el Guernica.",
+    "source_url": "https://www.esmadrid.com/madrid-72-horas"
+  },
+  {
+    "city_id": "madrid",
+    "name": "Museo Thyssen-Bornemisza",
+    "category": "Museos",
+    "description": "Una colección que permite recorrer distintas épocas de la pintura.",
+    "source_url": "https://www.esmadrid.com/madrid-72-horas"
+  },
+  {
+    "city_id": "madrid",
+    "name": "Puerta de Alcalá",
+    "category": "Monumentos",
+    "description": "Puerta monumental junto al Retiro, sobre la plaza de la Independencia.",
+    "source_url": "https://www.esmadrid.com/madrid-72-horas"
+  },
+  {
+    "city_id": "madrid",
+    "name": "Plaza de Cibeles",
+    "category": "Monumentos",
+    "description": "Fuente y arquitectura monumental en uno de los cruces más reconocibles.",
+    "source_url": "https://www.esmadrid.com/madrid-72-horas"
+  },
+  {
+    "city_id": "madrid",
+    "name": "Catedral de la Almudena",
+    "category": "Monumentos",
+    "description": "Catedral frente al Palacio Real, para sumar al recorrido histórico.",
+    "source_url": "https://www.esmadrid.com/madrid-72-horas"
+  },
+  {
+    "city_id": "madrid",
+    "name": "Barrio de las Letras",
+    "category": "Otros",
+    "description": "Calles vinculadas a escritores, con bares y rincones para pasear.",
+    "source_url": "https://www.esmadrid.com/madrid-72-horas"
+  },
+  {
+    "city_id": "madrid",
+    "name": "La Latina",
+    "category": "Gastronomía",
+    "description": "Barrio de calles antiguas, conocido por sus bares y tapas.",
+    "source_url": "https://www.esmadrid.com/madrid-72-horas"
+  },
+  {
+    "city_id": "madrid",
+    "name": "Mercado de San Miguel",
+    "category": "Gastronomía",
+    "description": "Mercado gastronómico cubierto, cerca de la Plaza Mayor.",
+    "source_url": "https://www.esmadrid.com/madrid-72-horas"
+  },
+  {
+    "city_id": "madrid",
+    "name": "El Rastro",
+    "category": "Compras",
+    "description": "Mercadillo tradicional del barrio de Embajadores; verificar días antes de ir.",
+    "source_url": "https://www.esmadrid.com/madrid-72-horas"
+  },
+  {
+    "city_id": "madrid",
+    "name": "Jardines de Sabatini",
+    "category": "Parques",
+    "description": "Jardines formales al lado del Palacio Real.",
+    "source_url": "https://www.esmadrid.com/madrid-72-horas"
+  },
+  {
+    "city_id": "madrid",
+    "name": "Madrid Río",
+    "category": "Parques",
+    "description": "Paseos y espacios abiertos a lo largo del Manzanares.",
+    "source_url": "https://www.esmadrid.com/madrid-72-horas"
+  },
+  {
+    "city_id": "madrid",
+    "name": "Real Jardín Botánico",
+    "category": "Parques",
+    "description": "Colecciones de plantas junto al Paseo del Prado.",
+    "source_url": "https://www.esmadrid.com/madrid-72-horas"
+  },
+  {
+    "city_id": "barcelona",
+    "name": "Sagrada Familia",
+    "category": "Monumentos",
+    "description": "Basílica de Gaudí y una de las grandes referencias del modernismo.",
+    "source_url": "https://www.spain.info/es/destino/barcelona/"
+  },
+  {
+    "city_id": "barcelona",
+    "name": "Camp Nou",
+    "category": "Deportes",
+    "description": "Estadio del FC Barcelona; comprobar qué visitas están disponibles.",
+    "source_url": "https://www.spain.info/es/destino/barcelona/"
+  },
+  {
+    "city_id": "barcelona",
+    "name": "Parque Güell",
+    "category": "Parques",
+    "description": "Arquitectura de Gaudí, mosaicos y vistas sobre Barcelona.",
+    "source_url": "https://www.spain.info/es/destino/barcelona/"
+  },
+  {
+    "city_id": "barcelona",
+    "name": "Casa Batlló",
+    "category": "Monumentos",
+    "description": "Fachada ondulada y detalles de Gaudí en el paseo de Gràcia.",
+    "source_url": "https://www.spain.info/es/destino/barcelona/"
+  },
+  {
+    "city_id": "barcelona",
+    "name": "La Pedrera — Casa Milà",
+    "category": "Monumentos",
+    "description": "Edificio de Gaudí, reconocible por su fachada y azotea.",
+    "source_url": "https://www.spain.info/es/destino/barcelona/"
+  },
+  {
+    "city_id": "barcelona",
+    "name": "Barrio Gótico",
+    "category": "Otros",
+    "description": "Calles estrechas y plazas para descubrir la Barcelona histórica.",
+    "source_url": "https://www.spain.info/es/destino/barcelona/"
+  },
+  {
+    "city_id": "barcelona",
+    "name": "La Rambla",
+    "category": "Otros",
+    "description": "Paseo céntrico que conecta el entorno de Catalunya con el puerto.",
+    "source_url": "https://www.spain.info/es/destino/barcelona/"
+  },
+  {
+    "city_id": "barcelona",
+    "name": "Mercado de la Boquería",
+    "category": "Gastronomía",
+    "description": "Mercado de alimentos para explorar sabores y productos locales.",
+    "source_url": "https://www.spain.info/es/destino/barcelona/"
+  },
+  {
+    "city_id": "barcelona",
+    "name": "Catedral de Barcelona",
+    "category": "Monumentos",
+    "description": "Catedral gótica en pleno casco antiguo.",
+    "source_url": "https://www.spain.info/es/destino/barcelona/"
+  },
+  {
+    "city_id": "barcelona",
+    "name": "Santa Maria del Mar",
+    "category": "Monumentos",
+    "description": "Basílica del barrio de la Ribera, de arquitectura gótica.",
+    "source_url": "https://www.spain.info/es/destino/barcelona/"
+  },
+  {
+    "city_id": "barcelona",
+    "name": "Museo Picasso",
+    "category": "Museos",
+    "description": "Colección de Picasso en edificios históricos del barrio de la Ribera.",
+    "source_url": "https://www.spain.info/es/destino/barcelona/"
+  },
+  {
+    "city_id": "barcelona",
+    "name": "Museu Nacional d'Art de Catalunya",
+    "category": "Museos",
+    "description": "Colecciones de arte en el Palau Nacional de Montjuïc.",
+    "source_url": "https://www.spain.info/es/destino/barcelona/"
+  },
+  {
+    "city_id": "barcelona",
+    "name": "Fundació Joan Miró",
+    "category": "Museos",
+    "description": "Un encuentro con la obra de Miró en Montjuïc.",
+    "source_url": "https://www.spain.info/es/destino/barcelona/"
+  },
+  {
+    "city_id": "barcelona",
+    "name": "Montjuïc",
+    "category": "Parques",
+    "description": "Colina de jardines, espacios culturales y miradores sobre la ciudad.",
+    "source_url": "https://www.spain.info/es/destino/barcelona/"
+  },
+  {
+    "city_id": "barcelona",
+    "name": "Parc de la Ciutadella",
+    "category": "Parques",
+    "description": "Parque urbano junto al barrio del Born.",
+    "source_url": "https://www.spain.info/es/destino/barcelona/"
+  },
+  {
+    "city_id": "barcelona",
+    "name": "La Barceloneta",
+    "category": "Otros",
+    "description": "Barrio marinero para pasear cerca de la playa.",
+    "source_url": "https://www.spain.info/es/destino/barcelona/"
+  },
+  {
+    "city_id": "barcelona",
+    "name": "Palau de la Música Catalana",
+    "category": "Monumentos",
+    "description": "Sala de conciertos con una arquitectura modernista muy singular.",
+    "source_url": "https://www.spain.info/es/destino/barcelona/"
+  },
+  {
+    "city_id": "barcelona",
+    "name": "Recinte Modernista de Sant Pau",
+    "category": "Monumentos",
+    "description": "Antiguo complejo hospitalario, convertido en visita cultural modernista.",
+    "source_url": "https://www.spain.info/es/destino/barcelona/"
+  },
+  {
+    "city_id": "barcelona",
+    "name": "Passeig de Gràcia",
+    "category": "Compras",
+    "description": "Avenida de tiendas y edificios emblemáticos del modernismo.",
+    "source_url": "https://www.spain.info/es/destino/barcelona/"
+  },
+  {
+    "city_id": "barcelona",
+    "name": "Tibidabo",
+    "category": "Entretenimiento",
+    "description": "Montaña con vistas y un parque de atracciones histórico.",
+    "source_url": "https://www.spain.info/es/destino/barcelona/"
+  },
+  {
+    "city_id": "paris",
+    "name": "Torre Eiffel",
+    "category": "Monumentos",
+    "description": "La gran estructura de hierro que identifica el paisaje parisino.",
+    "source_url": "https://parisjetaime.com/article/50-incontournables-parisiens-en-un-week-end-a1012"
+  },
+  {
+    "city_id": "paris",
+    "name": "Museo del Louvre",
+    "category": "Museos",
+    "description": "Antiguo palacio y museo donde se conserva la Mona Lisa.",
+    "source_url": "https://parisjetaime.com/article/50-incontournables-parisiens-en-un-week-end-a1012"
+  },
+  {
+    "city_id": "paris",
+    "name": "Arco del Triunfo",
+    "category": "Monumentos",
+    "description": "Monumento situado en el extremo de los Campos Elíseos.",
+    "source_url": "https://parisjetaime.com/article/50-incontournables-parisiens-en-un-week-end-a1012"
+  },
+  {
+    "city_id": "paris",
+    "name": "Notre-Dame",
+    "category": "Monumentos",
+    "description": "Catedral gótica en la Île de la Cité.",
+    "source_url": "https://parisjetaime.com/article/50-incontournables-parisiens-en-un-week-end-a1012"
+  },
+  {
+    "city_id": "paris",
+    "name": "Montmartre",
+    "category": "Otros",
+    "description": "Calles en pendiente, plazas y talleres en una colina parisina.",
+    "source_url": "https://parisjetaime.com/article/50-incontournables-parisiens-en-un-week-end-a1012"
+  },
+  {
+    "city_id": "paris",
+    "name": "Basílica del Sacré-Cœur",
+    "category": "Monumentos",
+    "description": "Basílica sobre Montmartre, con una amplia vista de París.",
+    "source_url": "https://parisjetaime.com/article/50-incontournables-parisiens-en-un-week-end-a1012"
+  },
+  {
+    "city_id": "paris",
+    "name": "Museo de Orsay",
+    "category": "Museos",
+    "description": "Pintura y escultura en una antigua estación junto al Sena.",
+    "source_url": "https://parisjetaime.com/article/50-incontournables-parisiens-en-un-week-end-a1012"
+  },
+  {
+    "city_id": "paris",
+    "name": "Palacio de Versalles",
+    "category": "Monumentos",
+    "description": "Palacio y jardines fuera de París; requiere organizar el traslado.",
+    "source_url": "https://parisjetaime.com/article/50-incontournables-parisiens-en-un-week-end-a1012"
+  },
+  {
+    "city_id": "paris",
+    "name": "Sainte-Chapelle",
+    "category": "Monumentos",
+    "description": "Capilla de la Île de la Cité, célebre por sus vitrales.",
+    "source_url": "https://parisjetaime.com/article/50-incontournables-parisiens-en-un-week-end-a1012"
+  },
+  {
+    "city_id": "paris",
+    "name": "Jardines de Luxemburgo",
+    "category": "Parques",
+    "description": "Jardines para descansar y pasear en la orilla izquierda.",
+    "source_url": "https://parisjetaime.com/article/50-incontournables-parisiens-en-un-week-end-a1012"
+  },
+  {
+    "city_id": "paris",
+    "name": "Jardín de las Tullerías",
+    "category": "Parques",
+    "description": "Paseo ajardinado entre el Louvre y la plaza de la Concordia.",
+    "source_url": "https://parisjetaime.com/article/50-incontournables-parisiens-en-un-week-end-a1012"
+  },
+  {
+    "city_id": "paris",
+    "name": "Campos Elíseos",
+    "category": "Compras",
+    "description": "Avenida de comercios que conduce hacia el Arco del Triunfo.",
+    "source_url": "https://parisjetaime.com/article/50-incontournables-parisiens-en-un-week-end-a1012"
+  },
+  {
+    "city_id": "paris",
+    "name": "Le Marais",
+    "category": "Otros",
+    "description": "Barrio de calles históricas, tiendas y plazas.",
+    "source_url": "https://parisjetaime.com/article/50-incontournables-parisiens-en-un-week-end-a1012"
+  },
+  {
+    "city_id": "paris",
+    "name": "Barrio Latino",
+    "category": "Otros",
+    "description": "Calles universitarias y paseos en la orilla izquierda del Sena.",
+    "source_url": "https://parisjetaime.com/article/50-incontournables-parisiens-en-un-week-end-a1012"
+  },
+  {
+    "city_id": "paris",
+    "name": "Panteón de París",
+    "category": "Monumentos",
+    "description": "Edificio monumental vinculado a grandes figuras de la historia francesa.",
+    "source_url": "https://parisjetaime.com/article/50-incontournables-parisiens-en-un-week-end-a1012"
+  },
+  {
+    "city_id": "paris",
+    "name": "Ópera Garnier",
+    "category": "Monumentos",
+    "description": "Teatro de ópera con una decoración interior especialmente elaborada.",
+    "source_url": "https://parisjetaime.com/article/50-incontournables-parisiens-en-un-week-end-a1012"
+  },
+  {
+    "city_id": "paris",
+    "name": "Museo de la Orangerie",
+    "category": "Museos",
+    "description": "Museo de las Tullerías conocido por los Nenúfares de Monet.",
+    "source_url": "https://parisjetaime.com/article/50-incontournables-parisiens-en-un-week-end-a1012"
+  },
+  {
+    "city_id": "paris",
+    "name": "Place des Vosges",
+    "category": "Monumentos",
+    "description": "Plaza porticada del Marais, ideal para detener el paseo.",
+    "source_url": "https://parisjetaime.com/article/50-incontournables-parisiens-en-un-week-end-a1012"
+  },
+  {
+    "city_id": "paris",
+    "name": "Pont Neuf",
+    "category": "Monumentos",
+    "description": "Puente histórico que cruza el Sena por la Île de la Cité.",
+    "source_url": "https://parisjetaime.com/article/50-incontournables-parisiens-en-un-week-end-a1012"
+  },
+  {
+    "city_id": "paris",
+    "name": "Paseo junto al Sena",
+    "category": "Otros",
+    "description": "Un recorrido a pie para disfrutar puentes y perspectivas de París.",
+    "source_url": "https://parisjetaime.com/article/50-incontournables-parisiens-en-un-week-end-a1012"
+  },
+  {
+    "city_id": "roma",
+    "name": "Coliseo",
+    "category": "Monumentos",
+    "description": "Anfiteatro de la antigua Roma, punto de partida del recorrido arqueológico.",
+    "source_url": "https://www.turismoroma.it/it/itinerari/roma-72-ore"
+  },
+  {
+    "city_id": "roma",
+    "name": "Foro Romano y Palatino",
+    "category": "Monumentos",
+    "description": "Restos de la vida política romana y de las residencias imperiales.",
+    "source_url": "https://www.turismoroma.it/it/itinerari/roma-72-ore"
+  },
+  {
+    "city_id": "roma",
+    "name": "Fontana di Trevi",
+    "category": "Monumentos",
+    "description": "Fuente barroca integrada a una pequeña plaza del centro.",
+    "source_url": "https://www.turismoroma.it/it/itinerari/roma-72-ore"
+  },
+  {
+    "city_id": "roma",
+    "name": "Panteón",
+    "category": "Monumentos",
+    "description": "Templo antiguo transformado en iglesia, con una gran cúpula.",
+    "source_url": "https://www.turismoroma.it/it/itinerari/roma-72-ore"
+  },
+  {
+    "city_id": "roma",
+    "name": "Museos Vaticanos y Capilla Sixtina",
+    "category": "Museos",
+    "description": "Colecciones pontificias y frescos de Miguel Ángel en el Vaticano.",
+    "source_url": "https://www.turismoroma.it/it/itinerari/roma-72-ore"
+  },
+  {
+    "city_id": "roma",
+    "name": "Basílica de San Pedro",
+    "category": "Monumentos",
+    "description": "Basílica monumental en el Vaticano, junto a la plaza homónima.",
+    "source_url": "https://www.turismoroma.it/it/itinerari/roma-72-ore"
+  },
+  {
+    "city_id": "roma",
+    "name": "Castel Sant'Angelo",
+    "category": "Museos",
+    "description": "Antiguo mausoleo y fortaleza a orillas del Tíber.",
+    "source_url": "https://www.turismoroma.it/it/itinerari/roma-72-ore"
+  },
+  {
+    "city_id": "roma",
+    "name": "Piazza Navona",
+    "category": "Monumentos",
+    "description": "Plaza barroca de fuentes y fachadas monumentales.",
+    "source_url": "https://www.turismoroma.it/it/itinerari/roma-72-ore"
+  },
+  {
+    "city_id": "roma",
+    "name": "Piazza di Spagna",
+    "category": "Monumentos",
+    "description": "Plaza junto a la escalinata de Trinità dei Monti.",
+    "source_url": "https://www.turismoroma.it/it/itinerari/roma-72-ore"
+  },
+  {
+    "city_id": "roma",
+    "name": "Villa Borghese",
+    "category": "Parques",
+    "description": "Jardines y paseos en una gran zona verde romana.",
+    "source_url": "https://www.turismoroma.it/it/itinerari/roma-72-ore"
+  },
+  {
+    "city_id": "roma",
+    "name": "Galería Borghese",
+    "category": "Museos",
+    "description": "Colección de pintura y escultura en el entorno de Villa Borghese.",
+    "source_url": "https://www.turismoroma.it/it/itinerari/roma-72-ore"
+  },
+  {
+    "city_id": "roma",
+    "name": "Museos Capitolinos",
+    "category": "Museos",
+    "description": "Colecciones de arte y antigüedades en la colina del Capitolio.",
+    "source_url": "https://www.turismoroma.it/it/itinerari/roma-72-ore"
+  },
+  {
+    "city_id": "roma",
+    "name": "Piazza del Campidoglio",
+    "category": "Monumentos",
+    "description": "Plaza del Capitolio, rodeada de edificios históricos.",
+    "source_url": "https://www.turismoroma.it/it/itinerari/roma-72-ore"
+  },
+  {
+    "city_id": "roma",
+    "name": "Trastevere",
+    "category": "Gastronomía",
+    "description": "Barrio de calles y plazas para pasear y buscar una trattoria.",
+    "source_url": "https://www.turismoroma.it/it/itinerari/roma-72-ore"
+  },
+  {
+    "city_id": "roma",
+    "name": "Campo de' Fiori",
+    "category": "Gastronomía",
+    "description": "Plaza del centro histórico con tradición de mercado.",
+    "source_url": "https://www.turismoroma.it/it/itinerari/roma-72-ore"
+  },
+  {
+    "city_id": "roma",
+    "name": "Piazza del Popolo",
+    "category": "Monumentos",
+    "description": "Amplia plaza al pie del Pincio.",
+    "source_url": "https://www.turismoroma.it/it/itinerari/roma-72-ore"
+  },
+  {
+    "city_id": "roma",
+    "name": "Circo Máximo",
+    "category": "Monumentos",
+    "description": "Espacio de la antigua Roma donde se celebraban carreras de carros.",
+    "source_url": "https://www.turismoroma.it/it/itinerari/roma-72-ore"
+  },
+  {
+    "city_id": "roma",
+    "name": "Gianicolo",
+    "category": "Parques",
+    "description": "Colina con perspectivas sobre los tejados de Roma.",
+    "source_url": "https://www.turismoroma.it/it/itinerari/roma-72-ore"
+  },
+  {
+    "city_id": "roma",
+    "name": "Puente Sant'Angelo",
+    "category": "Monumentos",
+    "description": "Puente monumental sobre el Tíber frente al castillo.",
+    "source_url": "https://www.turismoroma.it/it/itinerari/roma-72-ore"
+  },
+  {
+    "city_id": "roma",
+    "name": "Santa Maria Maggiore",
+    "category": "Monumentos",
+    "description": "Una de las grandes basílicas históricas de Roma.",
+    "source_url": "https://www.turismoroma.it/it/itinerari/roma-72-ore"
+  },
+  {
+    "city_id": "florencia",
+    "name": "Galería de la Academia — David de Miguel Ángel",
+    "category": "Museos",
+    "description": "Museo donde se encuentra el David original de Miguel Ángel.",
+    "source_url": "https://www.italia.it/it/toscana/firenze/cosa-fare/firenze-centro-storico"
+  },
+  {
+    "city_id": "florencia",
+    "name": "Catedral de Santa María del Fiore",
+    "category": "Monumentos",
+    "description": "El Duomo de Florencia, coronado por la cúpula de Brunelleschi.",
+    "source_url": "https://www.italia.it/it/toscana/firenze/cosa-fare/firenze-centro-storico"
+  },
+  {
+    "city_id": "florencia",
+    "name": "Galería Uffizi",
+    "category": "Museos",
+    "description": "Colecciones de pintura junto a la plaza de la Signoria.",
+    "source_url": "https://www.italia.it/it/toscana/firenze/cosa-fare/firenze-centro-storico"
+  },
+  {
+    "city_id": "florencia",
+    "name": "Ponte Vecchio",
+    "category": "Monumentos",
+    "description": "Puente sobre el Arno, conocido por sus pequeñas tiendas.",
+    "source_url": "https://www.italia.it/it/toscana/firenze/cosa-fare/firenze-centro-storico"
+  },
+  {
+    "city_id": "florencia",
+    "name": "Piazzale Michelangelo",
+    "category": "Otros",
+    "description": "Mirador para contemplar el perfil de Florencia desde la otra orilla.",
+    "source_url": "https://www.italia.it/it/toscana/firenze/cosa-fare/firenze-centro-storico"
+  },
+  {
+    "city_id": "florencia",
+    "name": "Palazzo Vecchio",
+    "category": "Monumentos",
+    "description": "Palacio histórico que domina la plaza de la Signoria.",
+    "source_url": "https://www.italia.it/it/toscana/firenze/cosa-fare/firenze-centro-storico"
+  },
+  {
+    "city_id": "florencia",
+    "name": "Piazza della Signoria",
+    "category": "Monumentos",
+    "description": "Plaza monumental con esculturas y edificios de la vida cívica florentina.",
+    "source_url": "https://www.italia.it/it/toscana/firenze/cosa-fare/firenze-centro-storico"
+  },
+  {
+    "city_id": "florencia",
+    "name": "Palazzo Pitti",
+    "category": "Museos",
+    "description": "Gran palacio del Oltrarno que reúne colecciones artísticas.",
+    "source_url": "https://www.italia.it/it/toscana/firenze/cosa-fare/firenze-centro-storico"
+  },
+  {
+    "city_id": "florencia",
+    "name": "Jardines de Boboli",
+    "category": "Parques",
+    "description": "Jardines históricos detrás del Palazzo Pitti.",
+    "source_url": "https://www.italia.it/it/toscana/firenze/cosa-fare/firenze-centro-storico"
+  },
+  {
+    "city_id": "florencia",
+    "name": "Basílica de Santa Croce",
+    "category": "Monumentos",
+    "description": "Basílica vinculada a figuras destacadas de la cultura italiana.",
+    "source_url": "https://www.italia.it/it/toscana/firenze/cosa-fare/firenze-centro-storico"
+  },
+  {
+    "city_id": "florencia",
+    "name": "Santa Maria Novella",
+    "category": "Monumentos",
+    "description": "Complejo religioso con una fachada renacentista reconocible.",
+    "source_url": "https://www.italia.it/it/toscana/firenze/cosa-fare/firenze-centro-storico"
+  },
+  {
+    "city_id": "florencia",
+    "name": "Baptisterio de San Giovanni",
+    "category": "Monumentos",
+    "description": "Baptisterio frente al Duomo, conocido por sus puertas.",
+    "source_url": "https://www.italia.it/it/toscana/firenze/cosa-fare/firenze-centro-storico"
+  },
+  {
+    "city_id": "florencia",
+    "name": "Campanile de Giotto",
+    "category": "Monumentos",
+    "description": "Campanario revestido de mármol junto a la catedral.",
+    "source_url": "https://www.italia.it/it/toscana/firenze/cosa-fare/firenze-centro-storico"
+  },
+  {
+    "city_id": "florencia",
+    "name": "Cúpula de Brunelleschi",
+    "category": "Monumentos",
+    "description": "La cúpula del Duomo; consultar condiciones de subida y reservas.",
+    "source_url": "https://www.italia.it/it/toscana/firenze/cosa-fare/firenze-centro-storico"
+  },
+  {
+    "city_id": "florencia",
+    "name": "Museo dell'Opera del Duomo",
+    "category": "Museos",
+    "description": "Obras vinculadas a la historia del conjunto de la catedral.",
+    "source_url": "https://www.italia.it/it/toscana/firenze/cosa-fare/firenze-centro-storico"
+  },
+  {
+    "city_id": "florencia",
+    "name": "Basílica de San Lorenzo",
+    "category": "Monumentos",
+    "description": "Iglesia histórica en el barrio asociado a los Médici.",
+    "source_url": "https://www.italia.it/it/toscana/firenze/cosa-fare/firenze-centro-storico"
+  },
+  {
+    "city_id": "florencia",
+    "name": "Capillas de los Médici",
+    "category": "Museos",
+    "description": "Conjunto funerario vinculado a la familia Médici y a Miguel Ángel.",
+    "source_url": "https://www.italia.it/it/toscana/firenze/cosa-fare/firenze-centro-storico"
+  },
+  {
+    "city_id": "florencia",
+    "name": "Museo del Bargello",
+    "category": "Museos",
+    "description": "Escultura en un antiguo palacio del centro histórico.",
+    "source_url": "https://www.italia.it/it/toscana/firenze/cosa-fare/firenze-centro-storico"
+  },
+  {
+    "city_id": "florencia",
+    "name": "Piazza Santo Spirito",
+    "category": "Gastronomía",
+    "description": "Plaza del Oltrarno para una pausa durante el paseo.",
+    "source_url": "https://www.italia.it/it/toscana/firenze/cosa-fare/firenze-centro-storico"
+  },
+  {
+    "city_id": "florencia",
+    "name": "Ponte Santa Trinita",
+    "category": "Monumentos",
+    "description": "Puente sobre el Arno con vistas hacia el Ponte Vecchio.",
+    "source_url": "https://www.italia.it/it/toscana/firenze/cosa-fare/firenze-centro-storico"
+  }
+]

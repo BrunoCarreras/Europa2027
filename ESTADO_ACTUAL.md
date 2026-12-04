@@ -1,0 +1,110 @@
+# Estado actual — Europa 2027
+
+Actualizado: 4/12/2026.
+
+## Resultado local
+
+Proyecto creado en el repositorio `BrunoCarreras/Europa2027`. Interfaz navegable y código de integración Supabase implementados. La vista previa está disponible en el servidor de desarrollo que abrió el usuario en `http://localhost:5174/`.
+
+**Variables de conexion configuradas para el proyecto Supabase creado por el usuario; esquema remoto pendiente de aplicar. No esta publicada.** La vista previa no guarda datos del grupo. No se afirma que autenticación, SQL, RLS o Realtime hayan sido probados contra una base real.
+
+## Avance por etapa
+
+| Etapa | Implementación | Verificación |
+| --- | --- | --- |
+| 1: estructura, diseño, navegación, acceso, ciudades y esquema | Código completo de la base inicial; acceso por cuenta autorizada; cinco ciudades y perfiles configurables | TypeScript y build pasan; escritorio y celular revisados; Auth y migración pendientes de Supabase |
+| 2: catálogo, búsqueda, filtros, fichas y creación manual | 100 lugares, datos de importación SQL, formularios, avisos de duplicados, fichas con fuentes | Pruebas de catálogo y búsqueda pasan; «bernabeu» encuentra el estadio en navegador; creación persistente pendiente de Supabase |
+| 3: propuestas, respuestas, coincidencias, comentarios y Realtime | Código integrado; autor se anota mediante trigger; índice evita dos propuestas activas para un mismo lugar | Compila; flujo sin cuenta bloqueado correctamente; prueba concurrente entre dos usuarios pendiente |
+| 4: itinerario, presupuesto y mapas | Agenda grupal/personal, costos, gastos pagados, cambio manual y mapa Leaflet | Pruebas de cálculos, superposición y zonas horarias pasan; interfaz de presupuesto revisada; mapas sin marcadores iniciales por falta de coordenadas verificadas |
+| 5: logística, historial, PWA y despliegue | Formularios privados de reservas, historial por triggers, manifiesto y SW, workflow de Pages | Build PWA pasa; instalación HTTPS y despliegue pendientes; reservas e historial requieren base conectada |
+
+## Verificaciones ejecutadas
+
+- `npm.cmd test`: **8 pruebas aprobadas**.
+- `npm.cmd run build`: TypeScript, Vite y generación PWA correctos.
+- Navegador real: inicio, navegación, catálogo Madrid, búsqueda sin tildes, ficha del Bernabéu y bloqueo de guardado sin cuenta.
+- Diseño revisado en escritorio y a 390 × 844; barra inferior visible en celular. Ajustado el buscador móvil tras la revisión.
+- Mi viaje → Presupuesto abre correctamente. El mapa base OSM carga con controles y atribución; se carga en un módulo separado para reducir el inicio. No se observaron errores de JavaScript en la consola durante esa revisión.
+- SQL de pruebas RLS preparado en `supabase/tests/rls.sql`, **no ejecutado**: requiere PostgreSQL/Supabase de desarrollo.
+
+## Decisiones
+
+- Solo herramientas sin IA paga. React, Vite, TypeScript, Supabase, Leaflet y OpenStreetMap.
+- Autenticación real, con registro público desactivado; la selección de nombre no concede acceso.
+- Toda entidad privada tiene `trip_id`, políticas RLS y comprobaciones de relaciones entre viajes.
+- Membresía máxima de seis con bloqueo para altas simultáneas. Roles y lista de correos no editables por el cliente.
+- Importes desconocidos son `NULL`; cero significa gratis. Costos estimados y pagos se registran aparte.
+- Se guardan instantes UTC y se presentan las horas de Madrid, París o Roma. Transportes admiten zona horaria independiente de salida y llegada, incluyendo Buenos Aires.
+- Se consultan datos reales desde Supabase al iniciar sesión. El JSON local sirve solo a la vista previa e importación.
+- Fotografías de cinco ciudades con licencias y atribuciones; ilustraciones de respaldo. Las fotos de lugares manuales requieren crédito y permiso.
+- El mapa no inventa ubicaciones: muestra únicamente coordenadas cargadas. El mapa base usa mosaicos OSM sin descarga masiva ni offline.
+- El código admite varios viajes; la configuración inicial usa uno solo.
+
+## Bloqueos y límites conocidos
+
+- Supabase: proyecto creado y variables publicas configuradas en `.env`. Faltan migraciones e invitaciones. Agregada 004 con permisos explicitos porque el usuario desactivo los grants automaticos. Instrucciones en `CONFIGURACION_SUPABASE.md`.
+- No hay credenciales privadas almacenadas ni enviadas.
+- Los 100 lugares tienen referencias generales. La verificación individual de tarifas, horarios, direcciones, coordenadas y webs oficiales sigue pendiente. No se muestran esos datos como verificados.
+- El acceso por contraseña no depende de SMTP. El modo opcional de enlace/OTP requiere SMTP propio para correos fuera del equipo de Supabase.
+- No se realizó una prueba de escritura, recarga, seguridad o sincronización con cuentas reales.
+- No se publicó el sitio. Workflow listo, requiere variables en GitHub y habilitar Pages.
+- No se pudieron crear commits: `git add` devolvió `Unable to create .git/index.lock: Permission denied`. Esta sesión tiene `.git` de solo lectura. Los archivos de trabajo sí se guardaron. Se pueden versionar desde GitHub Desktop.
+- El servidor iniciado por el agente no resultó accesible desde Chrome. El usuario inició uno accesible en el puerto 5174.
+
+## Próxima acción indispensable
+
+Aplicar las cuatro migraciones SQL, configurar cuentas autorizadas y luego ejecutar pruebas RLS y de dos usuarios antes de publicar. El usuario solicito instrucciones de un paso por vez.
+
+## Verificacion de la configuracion Supabase
+
+URL y clave publishable cargadas en `.env` (Git confirma que esta ignorado). El SDK crea el cliente correctamente; ocho pruebas y build pasan. La consulta remota de solo lectura a Auth no pudo completarse desde este entorno por ENOTFOUND. No se verificaron aun el servidor, las migraciones ni las cuentas. Nueva migracion 004 preparada con grants explicitos para tablas y columnas, sin depender de acceso automatico.
+
+## Cambio de acceso — 4/12/2026
+
+El usuario reemplazó el acceso por correo por invitación privada, nombre y Auth anónimo. Confirmó que todavía no ejecutó SQL. Los informes previos de interfaz y acceso por correo corresponden a la versión anterior; CONFIGURACION_SUPABASE.md y PENDIENTES.md describen el flujo vigente.
+
+Implementado: acceso sin email ni contraseñas; sesión persistente; enlace en fragmento; validación y seis plazas en servidor; generación/revocación por owner; recuperación con bcrypt, rotación y límites persistentes por código, sesión y global. Un esquema privado vincula los dispositivos con UUID de perfil estable. Políticas, autores y frontend usan ese UUID, conservando propuestas, comentarios, gastos, participantes, transportes y alojamientos. Se desactiva el trigger de altas por email sin borrar datos.
+
+Migración 005 para actualizar 001-004; instalador completo para la base nueva; bootstrap de organizador solo administrativo. No se generaron tokens ni usuarios reales.
+
+Verificación local: 11 pruebas Node aprobadas; TypeScript/Vite/PWA compilan. SQL y RLS todavía no probados contra PostgreSQL/Supabase: el entorno sigue sin DNS a npm y no dispone de PostgreSQL/Docker. Pruebas SQL preparadas en supabase/tests/anonymous_access.sql, sin presentarlas como ejecutadas. La interfaz nueva requiere prueba real con Supabase conectado. Siguiente paso: habilitar Anonymous sign-ins antes de aplicar SQL.
+
+## Eliminación propia — 4/12/2026
+
+El usuario confirmó instalación de 001-005, Anonymous habilitado, acceso owner exitoso y persistencia del perfil al cerrar y abrir. No repetir el instalador completo. Se pausa la publicación mientras se realizan cambios de funcionalidad.
+
+Implementadas papeleras para lugares manuales, propuestas y comentarios propios; confirmación y Deshacer. La RPC set_own_content_deleted valida autor contra el perfil estable sin excepción para owner; permisos EXECUTE explícitos y sin DELETE directo ni UPDATE de deleted_at. Se usa retiro recuperable, preservando gastos, participaciones y comentarios relacionados. Las propuestas retiradas no aparecen en agenda/coincidencias/estimados, y los pagos registrados se conservan. Una propuesta retirada no bloquea proponer de nuevo el mismo lugar.
+
+Nueva migración incremental 006, pruebas SQL own_content_removal.sql e instalador regenerado para bases futuras. La consulta de datos sigue compatible antes de aplicar 006; el botón avisa si falta la RPC. Verificación local: 14 pruebas Node aprobadas y TypeScript/Vite/PWA compilan. Nuevas reglas SQL aún no ejecutadas por esta sesión contra Supabase. Siguiente paso del usuario: ejecutar únicamente 006 en SQL Editor.
+
+## Actualizacion: fotos de los 100 lugares (4/12/2026)
+
+Las cinco ciudades tienen fotografias locales del catalogo, con autor, licencia y enlace al original. Los creditos completos estan en FOTOS_LUGARES.md y en la aplicacion. Las imagenes se cargan al necesitarlas y no se incluyen en la precarga masiva de la PWA. Las fotos personalizadas existentes se conservan; los lugares manuales no reciben imagenes por coincidencia de nombre.
+
+La descarga se realiza con npm.cmd run photos:fetch, sin claves ni escrituras remotas. Seis selecciones se fijaron manualmente tras revisar las imagenes; sus reemplazos fueron descargados y comprobados.
+
+Para la base existente con 001-006 aplicadas, ejecutar unicamente supabase/migrations/007_catalog_photos.sql despues de completar las correcciones. Agrega photo_source_url y su GRANT UPDATE explicito, y completa fotos vacias del catalogo. No modifica RLS ni reemplaza fotos personalizadas. El instalador completo 001-007 queda reservado a bases nuevas. El usuario confirmo la ejecucion correcta de 007 en Supabase y las fotos visibles en la aplicacion.
+
+El usuario confirmo la instalacion inicial, el acceso anonimo del organizador, la persistencia de su sesion y el borrado propio con 006. El servidor actual usa http://localhost:5173/. Siguen pendientes las pruebas SQL y las comprobaciones con dos viajeros. Validacion local: 18 pruebas aprobadas y compilacion correcta (aviso de tamano de paquete).
+
+## Textos de la interfaz (4/12/2026)
+
+Se quitaron esloganes, subtitulos promocionales y frases decorativas de inicio, barra lateral, pie, explorar, grupo e itinerario. Titulos y ayudas mas cortos, con voseo argentino sin jerga forzada. Se conservaron las funciones, los creditos de fotos y las indicaciones de acceso y recuperacion. Este cambio no requiere SQL.
+
+## Agregar lugares con busqueda (4/12/2026)
+
+Alta nueva: nombre, ciudad y categoria, sin pedir foto, licencias, URL ni coordenadas. Primero muestra coincidencias del viaje para evitar duplicados. Buscar datos y foto consulta Wikipedia en espanol (API publica CORS) y limita sugerencias con coordenadas a 65 km de la ciudad seleccionada. El resultado se elige antes de guardar; categoria sugerida editable. Descripcion y fuente se atribuyen a colaboradores de Wikipedia bajo CC BY-SA 4.0 (extracto recortado). La foto opcional se acepta solo con metadatos de licencia libre y autor desde Commons. Los creditos se guardan automaticamente.
+
+Al confirmar, el lugar completo se inserta en public.places con origin manual y RLS existente, visible para todos los integrantes y eliminable por su autor. Si no aparece o falla Internet, se permite guardar solo los tres datos basicos. Datos avanzados de lugares existentes siguen disponibles en Editar informacion. No se agregan tablas, servicios pagos, claves ni migraciones: bastan 001-007 ya instaladas y sus GRANT INSERT. No es una lista turistica exhaustiva ni una garantia de relevancia/foto de cada resultado. Busqueda y fotos nuevas requieren Internet; los resultados se consultan desde el navegador, sin enviar datos privados del viaje. Se conserva solo el lugar que se elige y guarda; no se descarga una base masiva.
+
+Pruebas locales de filtro geografico, descarte de biografias sin coordenadas, categorias, fuente y licencias con respuestas simuladas. Consulta real desde el navegador del usuario pendiente: el entorno de comandos no tiene acceso de red a Wikimedia.
+
+## Transporte simplificado (4/12/2026)
+
+Formulario principal: tipo, origen, destino, fecha/hora de salida y llegada opcional. Estaciones y aeropuertos sugeridos desde lista local por tipo, ciudad, codigo y alias (atu sugiere Atocha); admite texto libre. No consulta horarios ni valida billetes. Seleccionar una sugerencia ajusta la zona horaria; el usuario ingresa los horarios locales del pasaje. Se genera el titulo del recorrido. Nuevas reservas incluyen por defecto a los integrantes actuales; se puede cambiar en Mas opciones junto con notas, codigo de reserva, titulo y zonas horarias. Alojamiento mantiene formulario simple con nombre, ciudad, direccion opcional y fechas. Se conservan empresa, direccion y coordenadas previas al editar transportes.
+
+Ejecutar solo supabase/migrations/008_simple_transport.sql en la base existente (001-007 aplicadas): agrega departure_name y arrival_name con GRANT UPDATE explicito, sin cambiar RLS ni reservas existentes. INSERT y SELECT de tabla ya existen por 004. Instalador completo 001-008 solo para bases nuevas. 008 pendiente de aplicar por el usuario. Verificacion local de sugerencias, preservacion de campos, recorridos, horas europeas y vuelos nocturnos Argentina-Europa.
+
+## Eliminar transportes y alojamientos
+
+Aplicar solo 009_logistics_removal.sql sobre 001-008. Guarda autor estable desde trigger; RPC de borrado recuperable comprueba autoria, sin privilegio extra para owner. Papeleras en detalles de reserva, confirmacion y Deshacer; registros retirados no aparecen en mapa, itinerario ni conflictos. RLS permanece activa y columnas de autor/borrado sin UPDATE directo. En reservas anteriores solo se asigna autor cuando existe un unico miembro actual y ningun historial con otro actor; en viajes compartidos la autoria historica queda sin asignar y requiere revision administrativa, no se adivina por nombre. SQL de pruebas preparado en supabase/tests/logistics_removal.sql, pendiente de ejecutar en base de desarrollo. 008 confirmado aplicado por el usuario; 009 pendiente.
