@@ -7,4 +7,4 @@ export type Trip={id:string;name:string;start_date:string;end_date:string;usd_pe
 export type Comment={id:string;activity_id:string;user_id:string;body:string;created_at:string;deleted_at?:string|null};
 export type Movement={id:string;actor_id:string;action:string;entity_name:string;created_at:string};
 export type Logistics={created_by?:string|null;deleted_at?:string|null;departure_name?:string|null;arrival_name?:string|null;id:string;trip_id:string;kind:string;title:string;city_id:string;starts_at:string;start_timezone:string|null;ends_at:string|null;end_timezone:string|null;company:string|null;address:string|null;notes:string|null;traveler_ids:string[];latitude:number|null;longitude:number|null;reservation:string|null};
-export type Expense={id:string;trip_id:string;user_id:string;activity_id:string|null;amount_eur:number;description:string};
+export type Expense={paid_by?:string|null;participant_ids?:string[]|null;created_at?:string;id:string;trip_id:string;user_id:string;activity_id:string|null;amount_eur:number;description:string};
