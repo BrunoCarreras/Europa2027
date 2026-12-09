@@ -107,3 +107,9 @@ button,input,select,textarea{line-height:1.45}
  .removal-success>span{flex-basis:100%}
  .hero{min-height:440px}
 }
+
+/* Fotos y descripcion de los lugares en propuestas e itinerario. */
+.activity-place-image{position:relative;display:block;width:100%;height:200px;margin:0 0 18px;padding:0;border:0;border-radius:9px;overflow:hidden;background:#e8eee5}
+.activity-place-image .place-photo{object-fit:cover}
+.activity-place-description{font-size:16px;line-height:1.65;color:#63705e;margin:12px 0 16px;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+@media(max-width:580px){.activity-place-image{height:180px}}
