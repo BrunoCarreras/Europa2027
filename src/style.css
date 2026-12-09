@@ -115,3 +115,8 @@ button,input,select,textarea{line-height:1.45}
 @media(max-width:580px){.activity-place-image{height:180px}}
 
 .profile-photo-picker{display:flex;align-items:center;gap:20px;flex-wrap:wrap}.profile-photo-preview{width:112px;height:112px;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#fff;font-size:40px}.profile-photo-preview img{width:100%;height:100%;object-fit:cover}.profile-photo-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* Itinerario compacto con filtros combinables. */
+.itinerary-filters{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.4fr);align-items:end;gap:16px;margin:20px 0 26px}.itinerary-filters>label{min-width:0}.itinerary-filters>.text-button{justify-self:start}.agenda-entry{display:block;margin:16px 0}.activity-city{font-size:18px;font-weight:800;line-height:1.4;text-transform:uppercase;letter-spacing:.04em;color:#244e46}.card-top{align-items:flex-start}
+@media(max-width:850px){.itinerary-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.itinerary-filters>label:nth-child(3){grid-column:1/-1}}
+@media(max-width:580px){.itinerary-filters{grid-template-columns:minmax(0,1fr);gap:14px}.activity-city{font-size:19px}}
