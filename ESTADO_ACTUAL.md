@@ -162,3 +162,7 @@ Nuevo boton debajo de Ver lugares, dentro del bloque verde de Inicio. Abre Itine
 Boton de Inicio renombrado Transportes y alojamientos. Seccion del itinerario con encabezado verde, cantidad de reservas y acceso Agregar; sigue usando datos existentes. Tarjetas con iconos por tipo, recorrido, salida/llegada con etiqueta propia y hora local, empresa/numero de vuelo o tren, codigo de reserva grande, notas y direccion de alojamiento cuando existen. Mantiene apertura al formulario y autorizaciones de borrado.
 
 Mas opciones agrega campo explicito Aerolinea y numero de vuelo / Empresa y numero de tren, reutilizando logistics.company y sus permisos existentes. Valores anteriores de company preservados si la entrada de funcion no trae ese campo; campo editado vacio permite quitarlo. Los codigos ya guardados en reservation y notas se muestran sin requerir nueva carga. 30 pruebas aprobadas y build correcto. No requiere SQL.
+
+## Orden continuo de propuestas (9/12/2026)
+
+Itinerario muestra primero las propuestas con fecha, despues las propuestas Sin fecha, y al final Transportes y alojamientos. Las reservas no interrumpen las propuestas. Se mantienen filtro de ciudad, encabezado verde, codigos visibles y acceso directo de Inicio mediante el mismo ref. Comprobacion de orden y compilacion correctas, sin SQL.
