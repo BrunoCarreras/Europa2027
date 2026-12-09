@@ -108,3 +108,37 @@ Ejecutar solo supabase/migrations/008_simple_transport.sql en la base existente 
 ## Eliminar transportes y alojamientos
 
 Aplicar solo 009_logistics_removal.sql sobre 001-008. Guarda autor estable desde trigger; RPC de borrado recuperable comprueba autoria, sin privilegio extra para owner. Papeleras en detalles de reserva, confirmacion y Deshacer; registros retirados no aparecen en mapa, itinerario ni conflictos. RLS permanece activa y columnas de autor/borrado sin UPDATE directo. En reservas anteriores solo se asigna autor cuando existe un unico miembro actual y ningun historial con otro actor; en viajes compartidos la autoria historica queda sin asignar y requiere revision administrativa, no se adivina por nombre. SQL de pruebas preparado en supabase/tests/logistics_removal.sql, pendiente de ejecutar en base de desarrollo. 008 confirmado aplicado por el usuario; 009 pendiente.
+
+## Ajustes Safari/iPhone (5/12/2026)
+
+Anchos minimos de formularios y contenedores flex/grid corregidos, formularios en una columna hasta 580px, fuentes de controles de 16px para evitar autozoom de iOS, fechas con apariencia controlada y viewport-fit=cover con margenes seguros. Barra inferior y ventanas respetan safe-area; max-height usa fallback vh y dvh. Se conserva desplazamiento horizontal intencional de ciudades y pestanas. 25 pruebas aprobadas y compilacion PWA correcta; no hay navegador WebKit disponible en esta sesion. Verificacion visual en el iPhone del usuario pendiente de captura y prueba.
+
+## Lectura mas comoda (5/12/2026)
+
+Tipografia principal 16px, campos moviles 17px, titulos de tarjetas 21px y texto secundario 15px. Controles de al menos 44-46px, navegacion inferior 52px y etiquetas 13px para conservar las cinco opciones en pantallas angostas. Textos tenues con mas contraste. Se permiten saltos de linea y paneles de presupuesto en una columna hasta 1150px; integrantes en dos columnas en telefonos. Build TypeScript/Vite/PWA correcto. Validacion visual en dispositivos reales pendiente; no cambia datos ni SQL.
+
+## Tipografia neutra (5/12/2026)
+
+Se reemplazaron DM Sans y Manrope por la pila del sistema (-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Arial, sans-serif), incluidos titulos y tarjetas. Se retiro la importacion de Google Fonts y el espaciado negativo de letras. Se conservan los tamanos de lectura ampliados y monoespaciado de codigos personales.
+
+## Avisos de guardado (7/12/2026)
+
+Confirmaciones de run desaparecen a los cuatro segundos de finalizar la operacion. El temporizador se cancela al cambiar el aviso, comenzar otra accion o desmontar el componente. Errores y validaciones siguen visibles; Deshacer conserva su aviso independiente. Compilacion TypeScript/Vite/PWA correcta. No requiere SQL.
+
+## Eliminacion sin Deshacer (7/12/2026)
+
+Por pedido del usuario se quitaron el boton Deshacer, su aviso persistente y los textos de restauracion en la interfaz. Se mantiene confirmacion previa, autorizacion por autor y aviso de exito de cuatro segundos. El mecanismo SQL de retiro conserva registros relacionados como antes; no se expone restauracion en la app. Compilacion correcta, sin cambios SQL. Esta nota reemplaza lo indicado antes sobre mantener visible el aviso Deshacer.
+
+## Fotos en propuestas e itinerario (9/12/2026)
+
+activityCard incorpora foto del lugar asociado, reutilizando PlacePhoto (archivo local y fallback remoto) y descripcion resumida a tres lineas. Aplica tanto a planes con fecha como Sin fecha y a tarjetas compartidas de Grupo/Inicio/Mi viaje. Foto y titulo abren el detalle de actividad existente; no se modifican sus opciones. Eventos sin lugar asociado o sin datos conservan su tarjeta simple. Compilacion TypeScript/Vite/PWA correcta; sin SQL ni cambios en datos remotos.
+
+## Fotos de perfil desde archivo (9/12/2026)
+
+Mi viaje > Perfil ofrece Elegir foto, vista previa, Quitar foto y Guardar perfil. Abre archivos/fotos nativos sin capture obligatorio. Procesa imagen en navegador: maximo de entrada 12 MB, recorte cuadrado central, JPEG 512x512 calidad 0.85 y maximo final 512 KiB, sin metadata original. No usa transformaciones pagas de Supabase.
+
+Ejecutar solo supabase/migrations/010_profile_avatars.sql sobre 001-009: bucket privado trip-avatars, JPEG hasta 512 KiB, GRANT explicitos y RLS basada en perfil estable. Cualquier integrante del mismo viaje puede ver avatares; solo el perfil dueno puede insertar/eliminar su carpeta incluso despues de recuperar desde otro dispositivo. Sin excepcion para owner. No se usa public bucket ni upsert. Los nombres de archivo son aleatorios y nuevos en cada cambio; no se sobrescriben rutas compartidas.
+
+Se guarda storage://trip-avatars/trip/profile/file.jpg en trip_members.avatar_url. La interfaz genera URLs firmadas de una hora, renueva a los 45 minutos y conserva inicial como fallback. Las URLs HTTPS anteriores siguen funcionando. Al guardar, primero se sube el archivo y se actualiza el perfil; si falla el perfil se intenta retirar la subida nueva; solo despues del guardado se intenta retirar la foto anterior propia. No se guarda la foto en Git. Si falla la limpieza, puede quedar un archivo huerfano que no afecta el perfil.
+
+Compilacion y pruebas locales ejecutadas; carga real y pruebas SQL de Storage pendientes de aplicar la migracion y probar con el usuario. El instalador completo incorpora 010 solo para proyectos nuevos.

@@ -113,3 +113,5 @@ button,input,select,textarea{line-height:1.45}
 .activity-place-image .place-photo{object-fit:cover}
 .activity-place-description{font-size:16px;line-height:1.65;color:#63705e;margin:12px 0 16px;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 @media(max-width:580px){.activity-place-image{height:180px}}
+
+.profile-photo-picker{display:flex;align-items:center;gap:20px;flex-wrap:wrap}.profile-photo-preview{width:112px;height:112px;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#fff;font-size:40px}.profile-photo-preview img{width:100%;height:100%;object-fit:cover}.profile-photo-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
