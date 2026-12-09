@@ -148,3 +148,7 @@ Compilacion y pruebas locales ejecutadas; carga real y pruebas SQL de Storage pe
 Se retiro el campo Tu color del perfil; guardar nombre/foto no modifica el color de respaldo existente. El usuario confirmo 010 aplicada y avatar guardado correctamente. Itinerario permite combinar ciudad, autor de propuesta (no asistentes) y busqueda por nombre sin tildes. Filtra actividades con fecha, Sin fecha y transportes/alojamientos. Las alertas de superposicion siguen calculandose contra la agenda original, aunque otra propuesta quede oculta por filtros. No se filtra Inicio ni Grupo.
 
 Se quito la columna externa de fecha/hora y ciudad de cada actividad programada; la fecha/hora queda una sola vez dentro de la tarjeta y la ciudad se destaca con mayusculas y negrita. No cambian los detalles al abrir una propuesta, las fotos, los datos guardados ni los permisos. 29 pruebas aprobadas y build correcto; no requiere SQL.
+
+## Solo filtro por ciudad (9/12/2026)
+
+Por correccion del usuario se retiraron Propuesto por y Buscar lugar o propuesta. Itinerario conserva un unico selector Todas las ciudades / ciudad, aplicado tambien a Sin fecha y transportes/alojamientos. Resto de tarjetas y opciones sin cambios. Esta nota reemplaza la interfaz de tres filtros de la seccion anterior.

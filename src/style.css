@@ -120,3 +120,7 @@ button,input,select,textarea{line-height:1.45}
 .itinerary-filters{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.4fr);align-items:end;gap:16px;margin:20px 0 26px}.itinerary-filters>label{min-width:0}.itinerary-filters>.text-button{justify-self:start}.agenda-entry{display:block;margin:16px 0}.activity-city{font-size:18px;font-weight:800;line-height:1.4;text-transform:uppercase;letter-spacing:.04em;color:#244e46}.card-top{align-items:flex-start}
 @media(max-width:850px){.itinerary-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.itinerary-filters>label:nth-child(3){grid-column:1/-1}}
 @media(max-width:580px){.itinerary-filters{grid-template-columns:minmax(0,1fr);gap:14px}.activity-city{font-size:19px}}
+
+/* Un solo filtro de ciudad en el itinerario. */
+.itinerary-filters{grid-template-columns:minmax(0,360px)}
+@media(max-width:580px){.itinerary-filters{grid-template-columns:minmax(0,1fr)}}
