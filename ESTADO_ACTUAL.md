@@ -156,3 +156,9 @@ Por correccion del usuario se retiraron Propuesto por y Buscar lugar o propuesta
 ## Acceso a vuelos/trenes y alojamientos desde Inicio (9/12/2026)
 
 Nuevo boton debajo de Ver lugares, dentro del bloque verde de Inicio. Abre Itinerario, restablece Todas las ciudades y Todo el grupo y enfoca/desplaza al encabezado de Transportes y alojamientos. Reutiliza los registros existentes, sin nueva pantalla, duplicados ni cambios SQL. Espacio del bloque inicial ajustado en celulares para los dos botones. Compilacion TypeScript/Vite/PWA correcta.
+
+## Reservas destacadas y datos visibles (9/12/2026)
+
+Boton de Inicio renombrado Transportes y alojamientos. Seccion del itinerario con encabezado verde, cantidad de reservas y acceso Agregar; sigue usando datos existentes. Tarjetas con iconos por tipo, recorrido, salida/llegada con etiqueta propia y hora local, empresa/numero de vuelo o tren, codigo de reserva grande, notas y direccion de alojamiento cuando existen. Mantiene apertura al formulario y autorizaciones de borrado.
+
+Mas opciones agrega campo explicito Aerolinea y numero de vuelo / Empresa y numero de tren, reutilizando logistics.company y sus permisos existentes. Valores anteriores de company preservados si la entrada de funcion no trae ese campo; campo editado vacio permite quitarlo. Los codigos ya guardados en reservation y notas se muestran sin requerir nueva carga. 30 pruebas aprobadas y build correcto. No requiere SQL.
