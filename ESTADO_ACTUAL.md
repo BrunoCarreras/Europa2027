@@ -152,3 +152,7 @@ Se quito la columna externa de fecha/hora y ciudad de cada actividad programada;
 ## Solo filtro por ciudad (9/12/2026)
 
 Por correccion del usuario se retiraron Propuesto por y Buscar lugar o propuesta. Itinerario conserva un unico selector Todas las ciudades / ciudad, aplicado tambien a Sin fecha y transportes/alojamientos. Resto de tarjetas y opciones sin cambios. Esta nota reemplaza la interfaz de tres filtros de la seccion anterior.
+
+## Acceso a vuelos/trenes y alojamientos desde Inicio (9/12/2026)
+
+Nuevo boton debajo de Ver lugares, dentro del bloque verde de Inicio. Abre Itinerario, restablece Todas las ciudades y Todo el grupo y enfoca/desplaza al encabezado de Transportes y alojamientos. Reutiliza los registros existentes, sin nueva pantalla, duplicados ni cambios SQL. Espacio del bloque inicial ajustado en celulares para los dos botones. Compilacion TypeScript/Vite/PWA correcta.

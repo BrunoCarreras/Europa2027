@@ -124,3 +124,9 @@ button,input,select,textarea{line-height:1.45}
 /* Un solo filtro de ciudad en el itinerario. */
 .itinerary-filters{grid-template-columns:minmax(0,360px)}
 @media(max-width:580px){.itinerary-filters{grid-template-columns:minmax(0,1fr)}}
+
+/* Acceso directo desde Inicio a las reservas existentes. */
+.hero-actions{display:flex;flex-direction:column;align-items:flex-start;gap:12px;max-width:380px}.hero-actions .cream-button{max-width:100%;text-align:left;white-space:normal;gap:14px;line-height:1.5}.transport-heading{scroll-margin-top:24px}.transport-heading:focus{outline:none}
+@media(min-width:851px){.hero-copy{max-width:52%}}
+@media(min-width:581px) and (max-width:850px){.hero-copy{max-width:54%}.hero{min-height:430px}}
+@media(max-width:580px){.hero{min-height:520px}.hero-copy{max-width:100%;width:100%}.hero-actions{max-width:100%}}
