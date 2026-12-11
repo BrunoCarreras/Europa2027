@@ -1,6 +1,6 @@
 export type City={id:string;name:string;country:string;timezone:string;description:string;accent:string;icon:string;start_date?:string|null;end_date?:string|null};
 export type Place={id:string;trip_id:string;city_id:string;name:string;category:string;description:string;price_eur:number|null;duration_minutes:number|null;official_url:string|null;source_url:string|null;verified_at:string|null;latitude:number|null;longitude:number|null;maps_url:string|null;address:string|null;notes:string|null;origin:string;created_by:string|null;deleted_at?:string|null;photo_url:string|null;photo_credit?:string|null;photo_license_url?:string|null;photo_source_url?:string|null};
-export type Activity={id:string;trip_id:string;place_id:string|null;title:string;city_id:string;created_by:string;status:string;starts_at:string|null;duration_minutes:number;cost_eur:number|null;deleted_at?:string|null};
+export type Activity={planned_date?:string|null;id:string;trip_id:string;place_id:string|null;title:string;city_id:string;created_by:string;status:string;starts_at:string|null;duration_minutes:number;cost_eur:number|null;deleted_at?:string|null};
 export type Member={user_id:string;name:string;color:string;avatar_url:string|null;role:string};
 export type Participation={activity_id:string;user_id:string;status:string};
 export type Trip={id:string;name:string;start_date:string;end_date:string;usd_per_eur:number};

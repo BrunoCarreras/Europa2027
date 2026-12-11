@@ -1,0 +1,10 @@
+import type {Activity,Trip} from './types';
+export type Stay={start_date:string|null;end_date:string|null};
+export type ScheduleValues={planned_date:string;starts_at:string|null;duration_minutes:number;cost_eur:number|null;status:string};
+export function shiftDay(day:string,delta:number):string|null;
+export function stayRange(stay:Stay|undefined,trip:Pick<Trip,'start_date'|'end_date'>):{min:string;max:string}|null;
+export function stayDays(stay:Stay|undefined,trip:Pick<Trip,'start_date'|'end_date'>):string[];
+export function activityDay(a:Pick<Activity,'planned_date'|'starts_at'>,timezone:string):string|null;
+export function activitySortKey(a:Pick<Activity,'planned_date'|'starts_at'>,timezone:string):string;
+export function upcomingActivity(a:Pick<Activity,'planned_date'|'starts_at'>,timezone:string,now?:number):boolean;
+export function scheduleValues(values:{day:string;hour?:string;minute?:string;duration:string;cost:string;status:string},stay:Stay|undefined,trip:Pick<Trip,'start_date'|'end_date'>,timezone:string):ScheduleValues;
