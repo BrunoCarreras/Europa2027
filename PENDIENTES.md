@@ -70,3 +70,39 @@ Ejecutar solo supabase/migrations/008_simple_transport.sql en la base existente 
 ## Eliminar transportes y alojamientos
 
 Aplicar solo 009_logistics_removal.sql sobre 001-008. Guarda autor estable desde trigger; RPC de borrado recuperable comprueba autoria, sin privilegio extra para owner. Papeleras en detalles de reserva, confirmacion y Deshacer; registros retirados no aparecen en mapa, itinerario ni conflictos. RLS permanece activa y columnas de autor/borrado sin UPDATE directo. En reservas anteriores solo se asigna autor cuando existe un unico miembro actual y ningun historial con otro actor; en viajes compartidos la autoria historica queda sin asignar y requiere revision administrativa, no se adivina por nombre. SQL de pruebas preparado en supabase/tests/logistics_removal.sql, pendiente de ejecutar en base de desarrollo. 008 confirmado aplicado por el usuario; 009 pendiente.
+
+## Fotos de perfil desde archivo (9/12/2026)
+
+Mi viaje > Perfil ofrece Elegir foto, vista previa, Quitar foto y Guardar perfil. Abre archivos/fotos nativos sin capture obligatorio. Procesa imagen en navegador: maximo de entrada 12 MB, recorte cuadrado central, JPEG 512x512 calidad 0.85 y maximo final 512 KiB, sin metadata original. No usa transformaciones pagas de Supabase.
+
+Ejecutar solo supabase/migrations/010_profile_avatars.sql sobre 001-009: bucket privado trip-avatars, JPEG hasta 512 KiB, GRANT explicitos y RLS basada en perfil estable. Cualquier integrante del mismo viaje puede ver avatares; solo el perfil dueno puede insertar/eliminar su carpeta incluso despues de recuperar desde otro dispositivo. Sin excepcion para owner. No se usa public bucket ni upsert. Los nombres de archivo son aleatorios y nuevos en cada cambio; no se sobrescriben rutas compartidas.
+
+Se guarda storage://trip-avatars/trip/profile/file.jpg en trip_members.avatar_url. La interfaz genera URLs firmadas de una hora, renueva a los 45 minutos y conserva inicial como fallback. Las URLs HTTPS anteriores siguen funcionando. Al guardar, primero se sube el archivo y se actualiza el perfil; si falla el perfil se intenta retirar la subida nueva; solo despues del guardado se intenta retirar la foto anterior propia. No se guarda la foto en Git. Si falla la limpieza, puede quedar un archivo huerfano que no afecta el perfil.
+
+Compilacion y pruebas locales ejecutadas; carga real y pruebas SQL de Storage pendientes de aplicar la migracion y probar con el usuario. El instalador completo incorpora 010 solo para proyectos nuevos.
+
+## Itinerario compacto y perfil sin selector de color (9/12/2026)
+
+Se retiro el campo Tu color del perfil; guardar nombre/foto no modifica el color de respaldo existente. El usuario confirmo 010 aplicada y avatar guardado correctamente. Itinerario permite combinar ciudad, autor de propuesta (no asistentes) y busqueda por nombre sin tildes. Filtra actividades con fecha, Sin fecha y transportes/alojamientos. Las alertas de superposicion siguen calculandose contra la agenda original, aunque otra propuesta quede oculta por filtros. No se filtra Inicio ni Grupo.
+
+Se quito la columna externa de fecha/hora y ciudad de cada actividad programada; la fecha/hora queda una sola vez dentro de la tarjeta y la ciudad se destaca con mayusculas y negrita. No cambian los detalles al abrir una propuesta, las fotos, los datos guardados ni los permisos. 29 pruebas aprobadas y build correcto; no requiere SQL.
+
+## Reservas destacadas y datos visibles (9/12/2026)
+
+Boton de Inicio renombrado Transportes y alojamientos. Seccion del itinerario con encabezado verde, cantidad de reservas y acceso Agregar; sigue usando datos existentes. Tarjetas con iconos por tipo, recorrido, salida/llegada con etiqueta propia y hora local, empresa/numero de vuelo o tren, codigo de reserva grande, notas y direccion de alojamiento cuando existen. Mantiene apertura al formulario y autorizaciones de borrado.
+
+Mas opciones agrega campo explicito Aerolinea y numero de vuelo / Empresa y numero de tren, reutilizando logistics.company y sus permisos existentes. Valores anteriores de company preservados si la entrada de funcion no trae ese campo; campo editado vacio permite quitarlo. Los codigos ya guardados en reservation y notas se muestran sin requerir nueva carga. 30 pruebas aprobadas y build correcto. No requiere SQL.
+
+## Gastos compartidos (9/12/2026)
+
+Mi viaje abre Presupuesto; pestaña Actividades retirada para no duplicar Mi itinerario. Presupuesto incorpora gastos compartidos en EUR: descripcion, total pagado, pagador y participantes seleccionables, todos los integrantes actuales marcados por defecto. Se puede elegir cuatro de seis o cualquier subconjunto no vacio. El pagador puede no estar incluido. Se conserva actividad opcional. Se muestra reparto antes de guardar, historial del grupo, saldos pagado/parte/saldo y sugerencias de pagos para equilibrar las cuentas. No se ejecutan transferencias ni se registran devoluciones automaticamente.
+
+Los calculos usan centavos enteros. Restos de centavos se distribuyen deterministamente por UUID ordenado para conservar el total exacto. Los saldos se recalculan con los gastos actuales; no se guardan deudas derivadas ni se mezclan con costos estimados. Presupuesto estimado por ciudad/categoria/participacion conservado en bloque plegable.
+
+Aplicar SOLO 011_shared_expenses.sql sobre 001-010. Agrega paid_by y participant_ids a expenses; registros anteriores mantienen participant_ids NULL y no crean deuda hasta editar su reparto. Nuevos INSERT sin lista usan integrantes actuales en el servidor. Trigger valida monto positivo, dos decimales, pagador del viaje, 1-6 participantes unicos y del viaje; preserva identidad del autor y viaje. Grant UPDATE explicito y politica propia; INSERT/DELETE previos y autor estable se conservan. Se permite editar/eliminar solo gastos cargados por el perfil autor, aunque haya indicado otro pagador; owner no recibe privilegios extra. Confirmacion antes de eliminar, sin Deshacer.
+
+37 pruebas locales aprobadas, incluyendo 100 casos de repartos, centavos sobrantes, seis/cuatro integrantes, pagador excluido, edicion, borrado y gastos viejos sin asignar. Compilacion correcta. SQL de seguridad en supabase/tests/shared_expenses.sql preparado pero no ejecutado contra PostgreSQL. Migracion 011 pendiente del usuario; hasta aplicarla, guardar muestra indicacion de configuracion. No cambia datos de propuestas, reservas, perfiles ni recuperacion.
+
+
+## Fechas de propuestas (012)
+Cada nueva propuesta requiere un dia de estadia; llegada incluida y salida excluida. Madrid: 1 al 3 de enero. Horario opcional, separado de la fecha. Se conservan las propuestas anteriores. Aplicar solo supabase/migrations/012_activity_dates.sql en la base existente; no repetir el instalador. La validacion tambien corre en el servidor y conserva RLS y permisos explicitos. Las otras ciudades usan sus fechas en Mi viaje > Configuracion. Las reservas de transporte no cambian.

@@ -865,4 +865,126 @@ revoke all on function public.set_own_content_deleted(text,uuid,boolean) from pu
 grant execute on function public.set_own_content_deleted(text,uuid,boolean) to authenticated;
 notify pgrst,'reload schema';
 
+
+-- ===== 010_profile_avatars.sql =====
+-- Avatares privados del viaje. Ejecutar despues de 001-009.
+
+insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types)
+values('trip-avatars','trip-avatars',false,524288,array['image/jpeg'])
+on conflict(id) do update set public=false,file_size_limit=524288,allowed_mime_types=array['image/jpeg'];
+
+create or replace function public.can_access_trip_avatar(object_name text,writing boolean default false)
+returns boolean language plpgsql stable security definer set search_path='' as $$
+declare parts text[]:=string_to_array(object_name,'/'); t uuid; m uuid; me uuid;
+begin
+ if auth.uid() is null or writing is null or object_name is null then return false; end if;
+ if object_name !~ '^[0-9a-f-]{36}/[0-9a-f-]{36}/[0-9a-f-]{36}\.jpg$' then return false; end if;
+ begin t:=parts[1]::uuid; m:=parts[2]::uuid; exception when invalid_text_representation then return false; end;
+ me:=public.current_member_user_id(t);
+ return me is not null and (not writing or me=m) and exists(select 1 from public.trip_members where trip_id=t and user_id=m);
+end $$;
+revoke all on function public.can_access_trip_avatar(text,boolean) from public,anon,authenticated;
+grant execute on function public.can_access_trip_avatar(text,boolean) to authenticated;
+grant usage on schema storage to authenticated;
+grant select,insert,delete on storage.objects to authenticated;
+-- Los GRANT no omiten RLS. Sin politicas para visitantes ni usuarios sin membresia.
+drop policy if exists trip_avatar_read on storage.objects;
+create policy trip_avatar_read on storage.objects for select to authenticated
+using(bucket_id='trip-avatars' and public.can_access_trip_avatar(name,false));
+drop policy if exists trip_avatar_insert on storage.objects;
+create policy trip_avatar_insert on storage.objects for insert to authenticated
+with check(bucket_id='trip-avatars' and public.can_access_trip_avatar(name,true));
+drop policy if exists trip_avatar_delete on storage.objects;
+create policy trip_avatar_delete on storage.objects for delete to authenticated
+using(bucket_id='trip-avatars' and public.can_access_trip_avatar(name,true));
+-- Cada foto recibe un nombre nuevo: no hace falta UPDATE ni upsert.
+-- trip_members.avatar_url ya tiene GRANT UPDATE y RLS de perfil propio (004/005).
+notify pgrst,'reload schema';
+
+
+-- ===== 011_shared_expenses.sql =====
+-- Gastos compartidos. Aplicar sobre 001-010. No reparte gastos anteriores.
+
+alter table public.expenses add column if not exists paid_by uuid;
+alter table public.expenses add column if not exists participant_ids uuid[];
+update public.expenses set paid_by=user_id where paid_by is null;
+alter table public.expenses drop constraint if exists expenses_payer_member;
+alter table public.expenses add constraint expenses_payer_member foreign key(trip_id,paid_by) references public.trip_members(trip_id,user_id);
+create or replace function public.validate_shared_expense() returns trigger language plpgsql set search_path='' as $$
+begin
+ if tg_op='UPDATE' then
+  if new.trip_id is distinct from old.trip_id or new.user_id is distinct from old.user_id or new.id is distinct from old.id then raise exception 'Autor y viaje del gasto inmutables' using errcode='42501';end if;
+ end if;
+ if new.description is null or length(trim(new.description)) not between 1 and 300 then raise exception 'Agregá una descripción de hasta 300 caracteres';end if;
+ if new.paid_by is null then new.paid_by:=new.user_id;end if;
+ if new.participant_ids is null then select array_agg(user_id order by user_id) into new.participant_ids from public.trip_members where trip_id=new.trip_id;end if;
+ if new.amount_eur is null or new.amount_eur<=0 or new.amount_eur>100000000 or new.amount_eur<>round(new.amount_eur,2) then raise exception 'El importe debe ser positivo y tener hasta dos decimales';end if;
+ if new.participant_ids is null or array_ndims(new.participant_ids)<>1 or array_lower(new.participant_ids,1)<>1 or cardinality(new.participant_ids) not between 1 and 6 then raise exception 'Elegí entre uno y seis integrantes';end if;
+ if (select count(distinct id) from unnest(new.participant_ids) id)<>cardinality(new.participant_ids) then raise exception 'Integrantes repetidos o nulos';end if;
+ if exists(select 1 from unnest(new.participant_ids) id where not exists(select 1 from public.trip_members where trip_id=new.trip_id and user_id=id)) then raise exception 'Todos los participantes deben pertenecer al viaje' using errcode='42501';end if;
+ if not exists(select 1 from public.trip_members where trip_id=new.trip_id and user_id=new.paid_by) then raise exception 'Quien pagó debe pertenecer al viaje' using errcode='42501';end if;
+ return new;
+end $$;
+drop trigger if exists validate_shared_expense on public.expenses;
+create trigger validate_shared_expense before insert or update on public.expenses for each row execute function public.validate_shared_expense();
+-- INSERT/SELECT/DELETE y sello de autor estable ya provienen de 004/005.
+grant select,insert,delete on public.expenses to authenticated;
+grant update(amount_eur,description,activity_id,paid_by,participant_ids) on public.expenses to authenticated;
+drop policy if exists update_own_expenses on public.expenses;
+create policy update_own_expenses on public.expenses for update to authenticated using(public.is_member(trip_id) and user_id=public.current_member_user_id(trip_id)) with check(public.is_member(trip_id) and user_id=public.current_member_user_id(trip_id));
+revoke all on function public.validate_shared_expense() from public,anon,authenticated;
+notify pgrst,'reload schema';
+
+
+-- ===== 012_activity_dates.sql =====
+-- Ejecutar una sola vez sobre la instalación existente. No borra propuestas.
+
+alter table public.activities add column if not exists planned_date date;
+-- Llegada confirmada a Madrid el 1; el día 4 es el traslado a Barcelona.
+update public.trips set start_date=least(start_date,date '2027-01-01') where id='20270000-0000-4000-8000-000000000001';
+insert into public.trip_cities(trip_id,city_id,start_date,end_date)
+values ('20270000-0000-4000-8000-000000000001','madrid','2027-01-01','2027-01-04')
+on conflict(trip_id,city_id) do update set start_date=excluded.start_date,end_date=excluded.end_date;
+alter table public.activities disable trigger track_activity;
+update public.activities a set planned_date=(a.starts_at at time zone c.timezone)::date
+from public.cities c where c.id=a.city_id and a.starts_at is not null and a.planned_date is null;
+alter table public.activities enable trigger track_activity;
+do $$ declare item record; begin
+ for item in select conname from pg_constraint where conrelid='public.activities'::regclass and contype='c'
+ and pg_get_constraintdef(oid) like '%status%' and pg_get_constraintdef(oid) like '%starts_at%'
+ loop execute format('alter table public.activities drop constraint %I',item.conname); end loop;
+end $$;
+alter table public.activities add constraint activities_scheduled_date_check
+check (status not in ('Programada','Confirmada','Realizada') or planned_date is not null or starts_at is not null);
+create or replace function public.validate_activity_time() returns trigger language plpgsql set search_path='' as $$
+declare trip_start date; trip_end date; stay_start date; stay_end date; city_zone text; local_day date;
+begin
+ -- Permite borrar y mantener datos anteriores sin alterar su fecha.
+ if tg_op='UPDATE' then
+  if new.trip_id is not distinct from old.trip_id and new.city_id is not distinct from old.city_id
+   and new.place_id is not distinct from old.place_id and new.planned_date is not distinct from old.planned_date
+   and new.starts_at is not distinct from old.starts_at then return new; end if;
+ end if;
+ if new.place_id is not null and not exists(select 1 from public.places where id=new.place_id and trip_id=new.trip_id and city_id=new.city_id) then
+  raise exception 'El lugar y la propuesta deben pertenecer a la misma ciudad y viaje';
+ end if;
+ if new.planned_date is null then raise exception 'Elegí un día para la propuesta'; end if;
+ select start_date,end_date into trip_start,trip_end from public.trips where id=new.trip_id;
+ select start_date,end_date into stay_start,stay_end from public.trip_cities where trip_id=new.trip_id and city_id=new.city_id;
+ if stay_start is null or stay_end is null then raise exception 'Primero configurá la llegada y salida de esta ciudad'; end if;
+ if new.planned_date<stay_start or new.planned_date>=stay_end then
+  raise exception 'La fecha debe estar entre la llegada y el día anterior a la salida de esta ciudad';
+ end if;
+ if new.planned_date<trip_start or new.planned_date>trip_end then raise exception 'La fecha debe estar dentro del viaje'; end if;
+ if new.starts_at is not null then
+  select timezone into city_zone from public.cities where id=new.city_id;
+  local_day:=(new.starts_at at time zone city_zone)::date;
+  if local_day<>new.planned_date then raise exception 'La hora debe corresponder al día elegido en la ciudad'; end if;
+ end if;
+ return new;
+end $$;
+grant update(planned_date) on public.activities to authenticated;
+-- Los permisos de INSERT/SELECT y las políticas RLS existentes se conservan.
+notify pgrst,'reload schema';
+
 commit;
